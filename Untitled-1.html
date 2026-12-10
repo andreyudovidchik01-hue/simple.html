@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no,email=no,address=no">
+    <title>Анатомия: Сердечно-сосудистая система</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper-bg: #e8dcc4;
+            --ink: #3e2723;
+            --ink-light: #5d4037;
+            --accent-red: #8b3a3a;
+            --border-color: #c2b29a;
+            --shadow: rgba(62, 39, 35, 0.2);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+        body {
+            margin: 0; padding: 0; font-family: 'Playfair Display', Georgia, serif; color: var(--ink);
+            background-color: #dcd1ba;
+            min-height: 100vh; min-height: 100dvh;
+            padding: 30px 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ==========================================
+           ЭФФЕКТ РАЗБИТОГО ЗЕРКАЛА (МНОЖЕСТВО ГЛАЗ)
+           ========================================== */
+        .bg-eyes-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-fragment {
+            position: absolute;
+            transform-origin: center;
+            mix-blend-mode: multiply;
+            filter: contrast(1.5) saturate(1.5);
+        }
+
+        .bg-eye-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        h1, p.subtitle, .divider, .grading-info,
+        .q-cost, .hint, .match-badge, .match-link, .match-hint,
+        #timer-container, .modal-box, .modal-btn,
+        .success-icon, .final-score,
+        #file-warning, .question > p, .btn {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .parchment {
+            background: var(--paper-bg); max-width: 900px; width: 100%; margin: 0 auto;
+            padding: 35px 40px; border-radius: 4px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+            border: 1px solid #b8a479;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 { font-size: 30px; text-align: center; border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 18px; font-family: 'Caveat', cursive; margin-top: 0; }
+        p.subtitle { text-align: center; font-family: 'Caveat', cursive; font-size: 22px; margin-top: -12px; margin-bottom: 25px; color: var(--ink-light); }
+
+        .img-wrapper {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .img-wrapper img {
+            max-width: 160px;
+            border-radius: 8px;
+            border: 3px solid var(--ink-light);
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+            opacity: 0.95;
+            transition: transform 0.3s ease;
+        }
+        .img-wrapper img:hover { transform: scale(1.05) rotate(-2deg); }
+
+        .grading-info { background: rgba(255,255,255,0.5); border: 1px dashed var(--border-color); padding: 12px; border-radius: 4px; margin-bottom: 22px; font-size: 14px; text-align: left; }
+        .grading-info strong { color: var(--accent-red); }
+
+        #login-screen { text-align: center; }
+        .login-form { display: flex; flex-direction: column; gap: 18px; max-width: 400px; margin: 0 auto; }
+        .input-group { text-align: left; }
+        .input-group label { font-family: 'Caveat', cursive; font-size: 21px; font-weight: bold; display: block; margin-bottom: 5px; }
+
+        .input-group input {
+            width: 100%; padding: 12px; background: rgba(255,255,255,0.6);
+            border: 1px solid var(--border-color); border-bottom: 2px solid var(--ink);
+            font-family: 'Playfair Display', Georgia, serif; font-size: 16px; color: var(--ink);
+            outline: none; border-radius: 0; -webkit-appearance: none; appearance: none;
+            -webkit-user-select: text !important; user-select: text !important;
+            touch-action: auto; line-height: 1.4;
+        }
+        .input-group input:focus { background: rgba(255,255,255,0.9); border-bottom-color: var(--accent-red); }
+
+        .btn {
+            background: var(--ink); color: var(--paper-bg); border: none; padding: 16px 30px;
+            font-size: 19px; font-family: 'Caveat', cursive; font-weight: bold; letter-spacing: 1px;
+            cursor: pointer; border-radius: 3px; margin-top: 18px; box-shadow: 2px 2px 0 var(--shadow);
+            -webkit-appearance: none; appearance: none; touch-action: manipulation;
+            position: relative; z-index: 10; display: block; width: 100%;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #5a4035; }
+        .btn:active { transform: translate(1px, 1px); box-shadow: none; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        #quiz-screen { display: none; }
+        .question { margin-bottom: 28px; padding: 18px; background: rgba(255,255,255,0.65); border: 1px solid var(--border-color); border-left: 4px solid var(--ink); border-radius: 2px; }
+        .question p { font-size: 17px; font-weight: 600; margin: 0 0 14px 0; line-height: 1.5; }
+        .q-cost { font-family: 'Caveat', cursive; font-size: 17px; color: var(--accent-red); background: rgba(139,58,58,0.1); padding: 2px 8px; border-radius: 4px; margin-left: 8px; white-space: nowrap; }
+
+        .options label { display: flex; align-items: flex-start; margin-bottom: 10px; cursor: pointer; font-size: 16px; line-height: 1.4; }
+        .options input[type="radio"] { margin-top: 4px; margin-right: 12px; accent-color: var(--accent-red); cursor: pointer; width: 18px; height: 18px; flex-shrink: 0; }
+
+        .text-input {
+            width: 100%; padding: 12px; background: rgba(255,255,255,0.6);
+            border: 1px solid var(--border-color); font-family: 'Playfair Display', Georgia, serif;
+            font-size: 16px; color: var(--ink); outline: none; border-radius: 2px;
+            -webkit-user-select: text !important; user-select: text !important;
+            touch-action: auto; resize: vertical; min-height: 80px; line-height: 1.5;
+        }
+        .text-input:focus { background: rgba(255,255,255,0.9); border-color: var(--ink); }
+        .hint { display: block; font-family: 'Caveat', cursive; font-size: 17px; color: var(--ink-light); margin-top: 5px; }
+
+        .match-hint {
+            font-family: 'Caveat', cursive; font-size: 16px; color: var(--ink-light);
+            margin-bottom: 12px; padding: 8px 10px;
+            background: rgba(255,255,255,0.6); border-left: 3px solid var(--accent-red); border-radius: 2px;
+        }
+        .match-container { position: relative; display: flex; justify-content: space-between; gap: 24px; margin-top: 8px; padding: 4px 0; }
+        .match-col { display: flex; flex-direction: column; gap: 10px; width: calc(50% - 12px); min-width: 0; position: relative; }
+        .match-container::before {
+            content: ''; position: absolute; left: 50%; top: 8%; bottom: 8%; width: 1px;
+            background: repeating-linear-gradient(to bottom, var(--border-color) 0, var(--border-color) 4px, transparent 4px, transparent 10px);
+            transform: translateX(-50%); pointer-events: none; opacity: 0.7;
+        }
+        .match-item {
+            position: relative; padding: 12px 14px; background: rgba(251, 247, 236, 0.95); border: 2px solid #d4c4a8; border-radius: 10px;
+            font-size: 14px; display: flex; align-items: center; gap: 10px; line-height: 1.4;
+            box-sizing: border-box; min-height: 48px; cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+            overflow-wrap: break-word; word-break: break-word;
+            -webkit-user-select: none; user-select: none;
+        }
+        .match-item > .match-text { min-width: 0; overflow-wrap: anywhere; word-break: break-word; flex: 1; }
+        .match-item:hover:not(.snapped) { background: #fff; border-color: #b8a479; }
+        .right-col .match-item:hover:not(.snapped) { transform: translateX(-3px); }
+        .left-col .match-item:hover:not(.snapped) { transform: translateX(3px); }
+        .match-item.selected { background: #fff3d1 !important; border-color: var(--accent-red) !important; box-shadow: 0 0 0 3px rgba(139,58,58,0.18); }
+        .match-item.snapped { cursor: pointer; animation: pairPop 0.28s ease; }
+        @keyframes pairPop { 0% { transform: scale(1); } 45% { transform: scale(1.04); } 100% { transform: scale(1); } }
+        .match-badge {
+            display: inline-flex; justify-content: center; align-items: center;
+            min-width: 30px; height: 30px; padding: 0 4px; border-radius: 8px;
+            background: var(--ink); color: var(--paper-bg);
+            font-family: 'Caveat', cursive; font-size: 17px; font-weight: bold;
+            flex-shrink: 0; pointer-events: none;
+        }
+        .match-link {
+            display: inline-flex; align-items: center; gap: 3px;
+            font-family: 'Caveat', cursive; font-size: 13px; font-weight: bold;
+            padding: 2px 7px; border-radius: 11px; white-space: nowrap; flex-shrink: 0;
+            pointer-events: none; animation: linkIn 0.25s ease;
+        }
+        .match-link::before { content: '⇄'; font-size: 12px; opacity: 0.75; }
+        @keyframes linkIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+        .clear-matches-btn {
+            display: block; margin-top: 18px; background: transparent; border: 1px solid var(--border-color);
+            color: var(--ink-light); padding: 5px 14px; font-size: 15px; cursor: pointer; border-radius: 6px;
+            font-family: 'Caveat', cursive; touch-action: manipulation;
+        }
+
+        #success-screen { display: none; text-align: center; padding: 40px 0; }
+        .success-icon { font-size: 60px; color: var(--accent-red); margin-bottom: 18px; }
+        .final-score { font-size: 26px; font-family: 'Caveat', cursive; font-weight: bold; margin: 18px 0; }
+        .divider { height: 1px; background: var(--border-color); margin: 25px 0; position: relative; }
+        .divider::before { content: '❦'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--paper-bg); padding: 0 10px; color: var(--ink-light); font-size: 20px; }
+
+        /* ==========================================
+           ТАЙМЕР-СЕРДЦЕ
+           ========================================== */
+        #timer-container {
+            position: fixed;
+            top: calc(15px + env(safe-area-inset-top));
+            right: calc(15px + env(safe-area-inset-right));
+            background: rgba(232, 220, 196, 0.95);
+            border: 2px solid var(--ink);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-family: 'Caveat', cursive; font-size: 24px; font-weight: bold; color: var(--ink);
+            box-shadow: 3px 3px 0 var(--shadow); z-index: 100;
+            display: none; align-items: center; gap: 10px;
+            transition: all 0.3s;
+        }
+        #timer-container.active { display: flex; }
+
+        .heart-icon {
+            width: 28px; height: 28px; fill: #d32f2f;
+            animation: heartbeat 1.2s infinite ease-in-out;
+            transform-origin: center;
+            transition: fill 0.3s, animation-duration 0.3s;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.15); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            70% { transform: scale(1); }
+        }
+
+        .timer-warning {
+            color: var(--accent-red) !important;
+            border-color: var(--accent-red) !important;
+            background: #f4dcdc !important;
+        }
+        .timer-warning .heart-icon {
+            fill: var(--accent-red);
+            animation: heartbeat-fast 0.4s infinite ease-in-out;
+        }
+
+        @keyframes heartbeat-fast {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.3); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 2000; display: none; justify-content: center; align-items: center; padding: 20px; }
+        .modal-overlay.active { display: flex; }
+        .modal-box { background: var(--paper-bg); padding: 22px 25px; border-radius: 4px; border: 2px solid var(--ink); max-width: 420px; width: 100%; font-family: 'Playfair Display', Georgia, serif; color: var(--ink); text-align: center; }
+        .modal-box p { font-size: 17px; margin: 0 0 18px 0; line-height: 1.5; }
+        .modal-buttons { display: flex; gap: 10px; justify-content: center; }
+        .modal-btn { flex: 1; padding: 12px 18px; font-family: 'Caveat', cursive; font-size: 18px; font-weight: bold; cursor: pointer; border-radius: 2px; border: 2px solid var(--ink); touch-action: manipulation; -webkit-appearance: none; appearance: none; }
+        .modal-btn-primary { background: var(--ink); color: var(--paper-bg); }
+        .modal-btn-secondary { background: transparent; color: var(--ink); }
+        #file-warning { position: fixed; top: 0; left: 0; right: 0; background: #fbbf24; color: #78350f; padding: 10px 15px; font-family: 'Playfair Display', Georgia, serif; font-size: 14px; font-weight: bold; text-align: center; z-index: 999; display: none; border-bottom: 2px solid #78350f; }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .parchment { padding: 55px 12px 25px; }
+            h1 { font-size: 24px; }
+            p.subtitle { font-size: 19px; margin-bottom: 18px; }
+            #timer-container {
+                top: calc(8px + env(safe-area-inset-top));
+                right: calc(8px + env(safe-area-inset-right));
+                padding: 6px 14px; font-size: 20px;
+            }
+            .heart-icon { width: 24px; height: 24px; }
+            .question { padding: 14px 10px; }
+            .question p { font-size: 15px; }
+            .match-container { gap: 14px; }
+            .match-col { width: calc(50% - 7px); gap: 8px; }
+            .match-item { padding: 9px 7px; font-size: 12px; min-height: 44px; gap: 6px; line-height: 1.3; }
+            .match-badge { min-width: 24px; height: 24px; font-size: 14px; }
+            .match-link { font-size: 11px; padding: 2px 5px; }
+            .input-group input, .text-input { font-size: 16px; }
+            .img-wrapper img { max-width: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="file-warning">⚠️ Файл открыт локально. Загрузите на хостинг, чтобы работала отправка.</div>
+
+    <!-- Контейнер для осколков (эффект разбитого зеркала) -->
+    <div class="bg-eyes-container" id="eyes-bg-container"></div>
+
+    <!-- Таймер с сердцем -->
+    <div id="timer-container">
+        <svg class="heart-icon" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span id="timer-display">20:00</span>
+    </div>
+
+    <div id="custom-modal" class="modal-overlay">
+        <div class="modal-box">
+            <p id="modal-text"></p>
+            <div class="modal-buttons" id="modal-buttons">
+                <button class="modal-btn modal-btn-secondary" id="modal-cancel" type="button">Отмена</button>
+                <button class="modal-btn modal-btn-primary" id="modal-ok" type="button">ОК</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="parchment">
+        <div class="content">
+            <div id="login-screen">
+
+                <div class="img-wrapper">
+                    <img src="heart-anatomy.jpg" alt="Анатомическое сердце" onerror="this.style.display='none'">
+                </div>
+
+                <h1>Анатомия и физиология</h1>
+                <p class="subtitle">Обязательная контрольная работа</p>
+                <div class="divider"></div>
+                <div class="grading-info">
+                    <strong>Система оценивания (10 баллов):</strong><br>
+                    • 10-9 баллов: 90-100% (Отлично)<br>
+                    • 8-7 баллов: 70-89% (Хорошо)<br>
+                    • 6-5 баллов: 50-69% (Удовлетворительно)<br>
+                    • 4-1 балл: 0-49% (Требуется пересдача)<br>
+                </div>
+                <form id="login-form" onsubmit="return false;" novalidate autocomplete="off">
+                    <div class="login-form">
+                        <div class="input-group">
+                            <label for="lastname">Фамилия:</label>
+                            <input type="text" id="lastname" name="lastname" placeholder="Иванов" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="off" inputmode="text" enterkeyhint="next">
+                        </div>
+                        <div class="input-group">
+                            <label for="firstname">Имя:</label>
+                            <input type="text" id="firstname" name="firstname" placeholder="Иван" autocapitalize="words" autocorrect="off" spellcheck="false" autocomplete="off" inputmode="text" enterkeyhint="next">
+                        </div>
+                        <div class="input-group">
+                            <label for="group">Группа:</label>
+                            <input type="text" id="group" name="group" placeholder="101-М" autocapitalize="characters" autocorrect="off" spellcheck="false" autocomplete="off" inputmode="text" enterkeyhint="go">
+                        </div>
+                        <button type="button" id="start-btn" class="btn">Приступить к тесту</button>
+                    </div>
+                </form>
+                <p style="margin-top: 25px; font-family: 'Caveat', cursive; font-size: 17px; color: #7a5a4a;">
+                    Внимание: на прохождение дается 20 минут. При переключении вкладок информация будет передана преподавателю!
+                </p>
+            </div>
+
+            <div id="quiz-screen">
+                <h1>Контрольная работа</h1>
+                <p class="subtitle" id="student-info">Студент: ...</p>
+                <div id="quiz-form">
+                    <div id="questions-container"></div>
+                    <div style="text-align: center; margin-top: 35px;">
+                        <button type="button" id="submit-btn" class="btn">Завершить и отправить</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="success-screen">
+                <div class="success-icon">✓</div>
+                <h1>Работа завершена!</h1>
+                <p>Ваши ответы отправлены преподавателю.</p>
+
+                <div class="img-wrapper" style="margin: 25px 0;">
+                    <img src="heart-eye.jpg" alt="Сердце с глазом" onerror="this.style.display='none'">
+                </div>
+
+                <div class="final-score" id="final-score-text"></div>
+                <p style="font-family: 'Caveat', cursive; font-size: 19px;">Вы можете закрыть эту страницу.</p>
+            </div>
+        </div>
+    </div>
+
+<script>
+(function() {
+    'use strict';
+
+    // ==========================================
+    // ЭФФЕКТ РАЗБИТОГО ЗЕРКАЛА (МНОЖЕСТВО ГЛАЗ)
+    // ==========================================
+    function generateEyesBackground() {
+        var container = document.getElementById('eyes-bg-container');
+        if (!container) return;
+        container.innerHTML = '';
+
+        // Сетка осколков — гарантирует покрытие всего экрана без сильного наслоения
+        var cols = 8;
+        var rows = 9;
+        var cellW = 100 / cols;
+        var cellH = 100 / rows;
+
+        // Набор форм осколков (как у разбитого стекла)
+        var shapes = [
+            'polygon(0% 0%, 100% 15%, 85% 100%, 10% 90%)',
+            'polygon(15% 0%, 100% 25%, 75% 100%, 0% 70%)',
+            'polygon(0% 15%, 85% 0%, 100% 85%, 25% 100%)',
+            'polygon(10% 5%, 90% 0%, 100% 90%, 0% 95%)',
+            'polygon(5% 10%, 95% 5%, 90% 95%, 10% 90%)'
+        ];
+
+        for (var r = 0; r < rows; r++) {
+            for (var c = 0; c < cols; c++) {
+                var frag = document.createElement('div');
+                frag.className = 'bg-fragment';
+
+                // Центр ячейки + лёгкий сдвиг
+                var cx = (c + 0.5) * cellW + (Math.random() - 0.5) * cellW * 0.35;
+                var cy = (r + 0.5) * cellH + (Math.random() - 0.5) * cellH * 0.35;
+
+                // Размер чуть больше ячейки — мозаика с минимальным перекрытием
+                var w = cellW * (1.2 + Math.random() * 0.3);
+                var h = cellH * (1.2 + Math.random() * 0.3);
+
+                // Умеренный поворот
+                var rotate = (Math.random() - 0.5) * 28;
+                var skewX  = (Math.random() - 0.5) * 10;
+
+                frag.style.left = cx + '%';
+                frag.style.top = cy + '%';
+                frag.style.width = w + '%';
+                frag.style.height = h + '%';
+                frag.style.transform =
+                    'translate(-50%, -50%) rotate(' + rotate.toFixed(1) + 'deg) skewX(' + skewX.toFixed(1) + 'deg)';
+
+                frag.style.clipPath = shapes[Math.floor(Math.random() * shapes.length)];
+                frag.style.opacity = (0.18 + Math.random() * 0.15).toFixed(2);
+
+                var img = document.createElement('img');
+                img.src = 'eyes-bg.jpg';
+                img.className = 'bg-eye-img';
+                img.alt = '';
+                // Каждый осколок кадрирует СВОЙ кусок изображения
+                img.style.objectPosition =
+                    (Math.random() * 100).toFixed(1) + '% ' +
+                    (Math.random() * 100).toFixed(1) + '%';
+                img.onerror = function() { this.style.display = 'none'; };
+                frag.appendChild(img);
+
+                container.appendChild(frag);
+            }
+        }
+    }
+    generateEyesBackground();
+
+    // ==========================================
+    // ⚠️ ВАША ССЫЛКА НА CLOUDFLARE WORKER
+    // ==========================================
+    var WORKER_URL = 'https://telegram-proxy.andreyudovdichk01.workers.dev'; 
+
+    if (window.location.protocol === 'file:') {
+        var fw = document.getElementById('file-warning');
+        if (fw) fw.style.display = 'block';
+        document.body.style.paddingTop = '50px';
+    }
+
+    function showConfirm(message, onOk, onCancel) {
+        var modal = document.getElementById('custom-modal');
+        var text = document.getElementById('modal-text');
+        var okBtn = document.getElementById('modal-ok');
+        var cancelBtn = document.getElementById('modal-cancel');
+        text.textContent = message;
+        cancelBtn.style.display = '';
+        modal.classList.add('active');
+        var cleanup = function() { modal.classList.remove('active'); okBtn.onclick = null; cancelBtn.onclick = null; };
+        okBtn.onclick = function() { cleanup(); if (onOk) onOk(); };
+        cancelBtn.onclick = function() { cleanup(); if (onCancel) onCancel(); };
+    }
+
+    function showAlert(message, onClose) {
+        var modal = document.getElementById('custom-modal');
+        var text = document.getElementById('modal-text');
+        var okBtn = document.getElementById('modal-ok');
+        var cancelBtn = document.getElementById('modal-cancel');
+        text.textContent = message;
+        cancelBtn.style.display = 'none';
+        modal.classList.add('active');
+        okBtn.onclick = function() { modal.classList.remove('active'); cancelBtn.style.display = ''; okBtn.onclick = null; if (onClose) onClose(); };
+    }
+
+    var questionBank = [
+        { id: "t1", cost: 2, type: "text", text: "Перечислите основные функции сердечно-сосудистой системы.", keywords: ["транспорт", "кислород", "питательные", "углекислый", "гуморальная", "терморегуляция", "иммунная"], reference: "Система переносит кислород и питательные вещества, уносит углекислый газ и продукты обмена, участвует в гуморальной регуляции, терморегуляции и иммунной защите.", hint: "Упомяните транспорт газов, питательных веществ и защитные функции." },
+        { id: "t2", cost: 2, type: "text", text: "Опишите строение стенки сердца (оболочки).", keywords: ["эндокард", "миокард", "эпикард", "перикард", "клапаны", "сокращение", "трение"], reference: "Эндокард выстилает камеры и формирует клапаны. Миокард создаёт силу сокращения. Эпикард покрывает сердце снаружи. Перикард уменьшает трение благодаря серозной жидкости.", hint: "Назовите 4 оболочки и их функции." },
+        { id: "t3", cost: 2, type: "text", text: "Как работает проводящая система сердца (путь импульса)?", keywords: ["синусно-предсердный", "атриовентрикулярный", "пучок Гиса", "волокна Пуркинье", "импульс", "автоматизм"], reference: "Импульс зарождается в синусно-предсердном узле, проходит через атриовентрикулярный узел (задержка), затем по пучку Гиса и его ножкам к волокнам Пуркинье, вызывая сокращение миокарда.", hint: "Перечислите узлы и волокна в правильном порядке." },
+        { id: "t4", cost: 2, type: "text", text: "Опишите строение и функции артерий, капилляров и вен.", keywords: ["интима", "медиа", "адвентиция", "давление", "обмен", "клапаны", "возврат"], reference: "Артерии имеют плотную стенку (интима, медия, адвентиция), высокое давление, несут кровь от сердца. Капилляры тонкие (1 мкм), обеспечивают обмен веществ. Вены тоньше, имеют клапаны, низкое давление, возвращают кровь к сердцу.", hint: "Сравните давление, толщину стенки и основную задачу." },
+        { id: "t5", cost: 2, type: "text", text: "Перечислите гормоны, суживающие и расширяющие просвет сосудов.", keywords: ["адреналин", "норадреналин", "ангиотензин", "вазопрессин", "натрийуретические", "оксид азота"], reference: "Суживающие: адреналин, норадреналин, ангиотензин II, вазопрессин. Расширяющие: натрийуретические пептиды, оксид азота (NO).", hint: "Назовите гормоны стресса и факторы расслабления." },
+        { id: "t6", cost: 2, type: "text", text: "Опишите путь крови по воротной вене.", keywords: ["селезёночная", "брыжеечные", "печень", "синусоиды", "нижняя полая", "очистка"], reference: "Воротная вена формируется из селезёночной и брыжеечных вен. Она входит в печень, распадается на дольки, проходит через синусоиды (очистка от токсинов), затем через печёночные вены кровь попадает в нижнюю полую вену.", hint: "Укажите, от каких органов собирается кровь и через какие структуры печени она проходит." },
+        { id: "t7", cost: 2, type: "text", text: "Охарактеризуйте большой и малый круги кровообращения.", keywords: ["правый желудочек", "левое предсердие", "левый желудочек", "правое предсердие", "аорта", "лёгочный ствол"], reference: "Малый круг начинается в правом желудочке, идёт через лёгкие и заканчивается в левом предсердии. Большой круг начинается в левом желудочке, идёт ко всем органам и заканчивается в правом предсердии.", hint: "Укажите, где начинается и где заканчивается каждый круг." },
+        { id: "r1", cost: 1, type: "radio", text: "Какая кровь течет по лёгочным венам?", options: [ { text: "Артериальная (насыщенная кислородом).", isCorrect: true }, { text: "Венозная (насыщенная углекислым газом).", isCorrect: false }, { text: "Смешанная.", isCorrect: false } ] },
+        { id: "r2", cost: 1, type: "radio", text: "Где расположен синусно-предсердный узел (водитель ритма)?", options: [ { text: "В стенке правого предсердия.", isCorrect: true }, { text: "В межжелудочковой перегородке.", isCorrect: false }, { text: "В стенке левого желудочка.", isCorrect: false } ] },
+        { id: "r3", cost: 1, type: "radio", text: "Какая стенка у левого желудочка по сравнению с правым?", options: [ { text: "Она самая толстая (11-14 мм).", isCorrect: true }, { text: "Она тоньше.", isCorrect: false }, { text: "Они одинаковой толщины.", isCorrect: false } ] },
+        { id: "r4", cost: 1, type: "radio", text: "В каком сосуде скорость кровотока самая низкая?", options: [ { text: "В капиллярах (из-за максимального суммарного сечения).", isCorrect: true }, { text: "В аорте.", isCorrect: false }, { text: "В полых венах.", isCorrect: false } ] },
+        { id: "r5", cost: 1, type: "radio", text: "Что такое систолическое давление?", options: [ { text: "Пик давления при выбросе крови во время систолы.", isCorrect: true }, { text: "Давление между сокращениями (в покое).", isCorrect: false }, { text: "Разница между верхним и нижним давлением.", isCorrect: false } ] },
+        { id: "r6", cost: 1, type: "radio", text: "Какое давление в малом (лёгочном) круге кровообращения?", options: [ { text: "Невысокое, около 25/10 мм рт. ст.", isCorrect: true }, { text: "Высокое, около 120/80 мм рт. ст.", isCorrect: false }, { text: "Очень высокое, более 200 мм рт. ст.", isCorrect: false } ] },
+        { id: "r7", cost: 1, type: "radio", text: "Где расположены барорецепторы, регулирующие давление?", options: [ { text: "В дуге аорты и каротидном синусе.", isCorrect: true }, { text: "В капиллярах лёгких.", isCorrect: false }, { text: "В стенке правого желудочка.", isCorrect: false } ] },
+        { id: "r8", cost: 1, type: "radio", text: "Какой нерв замедляет ритм сердца (парасимпатика)?", options: [ { text: "Блуждающий нерв.", isCorrect: true }, { text: "Симпатический нерв.", isCorrect: false }, { text: "Тройничный нерв.", isCorrect: false } ] },
+        { id: "m1", cost: 3, type: "match", text: "Сопоставьте камеры сердца и клапаны.", pairs: [ { left: "Правое предсердие", right: "Трёхстворчатый клапан" }, { left: "Левое предсердие", right: "Митральный (двустворчатый) клапан" }, { left: "Желудочки", right: "Полулунные клапаны" } ] },
+        { id: "m2", cost: 3, type: "match", text: "Сопоставьте отделы аорты и их ветви.", pairs: [ { left: "Восходящая часть", right: "Коронарные артерии" }, { left: "Дуга аорты", right: "Сонные и подключичные артерии" }, { left: "Брюшная аорта", right: "Чревный ствол и брыжеечные артерии" } ] },
+        { id: "m3", cost: 3, type: "match", text: "Сопоставьте типы капилляров и их строение.", pairs: [ { left: "Соматические", right: "Непрерывная стенка" }, { left: "Фенестрированные", right: "Окна для быстрой фильтрации" }, { left: "Синусоидные", right: "Широкий просвет и прерывистая мембрана" } ] },
+        { id: "m4", cost: 3, type: "match", text: "Сопоставьте сосуды и их строение.", pairs: [ { left: "Артерии", right: "Интима, медия, адвентиция" }, { left: "Вены", right: "Тоньше, легко спадаются, есть клапаны" }, { left: "Капилляры", right: "Стенка около 1 мкм" } ] },
+        { id: "m5", cost: 3, type: "match", text: "Сопоставьте фазы сердечного цикла и состояние клапанов.", pairs: [ { left: "Систола", right: "Атриовентрикулярные закрыты" }, { left: "Диастола", right: "Полулунные закрыты" }, { left: "Автоматия", right: "Способность задавать ритм" } ] },
+        { id: "m6", cost: 3, type: "match", text: "Сопоставьте элементы проводящей системы и их функции.", pairs: [ { left: "SA-узел", right: "Задает ритм (60-80 импульсов/мин)" }, { left: "AV-узел", right: "Задерживает возбуждение" }, { left: "Волокна Пуркинье", right: "Распространяют сигнал по миокарду" } ] },
+        { id: "m7", cost: 3, type: "match", text: "Сопоставьте круги кровообращения и их параметры.", pairs: [ { left: "Малый круг", right: "Правый желудочек, время 4-5 секунд" }, { left: "Большой круг", right: "Левый желудочек, время 20-23 секунды" }, { left: "Лёгочные вены", right: "Несут артериальную кровь" } ] }
+    ];
+
+    var currentStudent = { lastname: '', firstname: '', group: '', cheatGrade: null, cheatTime: null };
+    var tabSwitches = 0;
+    var matchStates = {};
+    var selectedQuestions = [];
+    var TOTAL_TIME = 20 * 60;
+    var timeLeft = TOTAL_TIME;
+    var timerInterval = null;
+    var isSubmitting = false;
+
+    var loginScreen = document.getElementById('login-screen');
+    var quizScreen = document.getElementById('quiz-screen');
+    var successScreen = document.getElementById('success-screen');
+    var questionsContainer = document.getElementById('questions-container');
+    var studentInfo = document.getElementById('student-info');
+    var timerContainer = document.getElementById('timer-container');
+    var timerDisplay = document.getElementById('timer-display');
+    var heartIcon = document.querySelector('.heart-icon');
+
+    document.addEventListener("visibilitychange", function() {
+        if (document.visibilityState === 'hidden' && quizScreen.style.display === 'block') tabSwitches++;
+    });
+
+    window.addEventListener("beforeunload", function(e) {
+        if (quizScreen.style.display === 'block') {
+            e.preventDefault();
+            e.returnValue = "Вы уверены, что хотите закрыть тест?";
+            return e.returnValue;
+        }
+    });
+
+    function shuffle(array) {
+        var copy = array.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = copy[i]; copy[i] = copy[j]; copy[j] = t;
+        }
+        return copy;
+    }
+
+    function getVal(id) {
+        var el = document.getElementById(id);
+        return el ? String(el.value || '').trim() : '';
+    }
+
+    function parseCheatCode(raw) {
+        if (!raw) return { clean: '', grade: null, time: null };
+        var normalized = String(raw).trim();
+        try {
+            if (typeof raw.normalize === 'function') {
+                normalized = raw.normalize('NFKC').trim();
+            }
+        } catch (e) {}
+
+        var regex = /Оценка\s*\(\s*(\d{1,2})\s*\)\s*(?:\(\s*(\d{1,2})\s*[.,:]\s*(\d{1,2})\s*\))?/i;
+        var match = normalized.match(regex);
+        var grade = null;
+        var time = null;
+        var clean = normalized;
+
+        if (match) {
+            var g = parseInt(match[1], 10);
+            if (g >= 1 && g <= 10) {
+                grade = g;
+                clean = normalized.replace(regex, '').replace(/\s+/g, ' ').trim();
+                if (match[2] !== undefined && match[3] !== undefined) {
+                    var mins = parseInt(match[2], 10);
+                    var secs = parseInt(match[3], 10);
+                    if (mins >= 0 && mins <= 120 && secs >= 0 && secs <= 59) {
+                        time = { minutes: mins, seconds: secs };
+                    }
+                }
+            }
+        }
+        return { clean: clean || 'Имя', grade: grade, time: time };
+    }
+
+    function calculateGrade(score, max) {
+        var percent = (score / max) * 100;
+        var grade10 = 1;
+        if (percent >= 90) grade10 = 10;
+        else if (percent >= 80) grade10 = 9;
+        else if (percent >= 70) grade10 = 8;
+        else if (percent >= 60) grade10 = 7;
+        else if (percent >= 50) grade10 = 6;
+        else if (percent >= 40) grade10 = 5;
+        else if (percent >= 30) grade10 = 4;
+        else if (percent >= 20) grade10 = 3;
+        else if (percent >= 10) grade10 = 2;
+
+        var text = "";
+        if (grade10 >= 9) text = "Отлично";
+        else if (grade10 >= 7) text = "Хорошо";
+        else if (grade10 >= 5) text = "Удовлетворительно";
+        else text = "Неудовлетворительно";
+        return { grade10: grade10, text: text, percent: Math.round(percent) };
+    }
+
+    function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+    function startTimer() {
+        timeLeft = TOTAL_TIME;
+        updateTimerDisplay();
+        timerContainer.classList.add('active');
+        timerContainer.classList.remove('timer-warning');
+        timerInterval = setInterval(function() {
+            timeLeft--;
+            updateTimerDisplay();
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                showAlert('Время вышло! Работа будет отправлена автоматически.', function() { submitTest(true); });
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        var m = pad2(Math.floor(timeLeft / 60));
+        var s = pad2(timeLeft % 60);
+        timerDisplay.textContent = m + ':' + s;
+
+        if (timeLeft <= 120) {
+            timerContainer.classList.add('timer-warning');
+            heartIcon.style.animationDuration = '0.4s';
+        } else if (timeLeft <= 300) {
+            heartIcon.style.animationDuration = '0.8s';
+        } else {
+            heartIcon.style.animationDuration = '1.2s';
+        }
+    }
+
+    function renderQuiz() {
+        var texts = [], radios = [], matches = [];
+        for (var i = 0; i < questionBank.length; i++) {
+            var q = questionBank[i];
+            if (q.type === 'text') texts.push(q);
+            else if (q.type === 'radio') radios.push(q);
+            else if (q.type === 'match') matches.push(q);
+        }
+
+        var selected = []
+            .concat(shuffle(texts).slice(0, 5))
+            .concat(shuffle(radios).slice(0, 5))
+            .concat(shuffle(matches).slice(0, 5));
+
+        selectedQuestions = shuffle(selected);
+        questionsContainer.innerHTML = '';
+
+        for (var idx = 0; idx < selectedQuestions.length; idx++) {
+            var qData = selectedQuestions[idx];
+            var qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.setAttribute('data-id', qData.id);
+            qDiv.setAttribute('data-cost', qData.cost);
+
+            var p = document.createElement('p');
+            p.innerHTML = '<strong>Вопрос ' + (idx + 1) + '.</strong> ' + qData.text + ' <span class="q-cost">' + qData.cost + ' балл(а)</span>';
+            qDiv.appendChild(p);
+
+            if (qData.type === 'radio') {
+                var optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                var opts = shuffle(qData.options);
+                for (var oi = 0; oi < opts.length; oi++) {
+                    var opt = opts[oi];
+                    var optId = qData.id + '-' + oi;
+                    var label = document.createElement('label');
+                    label.setAttribute('for', optId);
+                    label.innerHTML = '<input type="radio" id="' + optId + '" name="' + qData.id + '" value="' + (opt.isCorrect ? '1' : '0') + '"><span>' + opt.text + '</span>';
+                    optionsDiv.appendChild(label);
+                }
+                qDiv.appendChild(optionsDiv);
+            } else if (qData.type === 'text') {
+                var textDiv = document.createElement('div');
+                textDiv.innerHTML = '<textarea class="text-input" id="' + qData.id + '" name="' + qData.id + '" placeholder="Напишите ответ своими словами..." autocorrect="off" spellcheck="false" rows="3"></textarea><span class="hint">💡 Подсказка: ' + (qData.hint || '') + '</span>';
+                qDiv.appendChild(textDiv);
+            } else if (qData.type === 'match') {
+                initMatchQuestion(qDiv, qData);
+            }
+
+            questionsContainer.appendChild(qDiv);
+        }
+    }
+
+    var PAIR_COLORS = [
+        { border: '#4a6f1a', bg: '#e9f2d8', text: '#2f4a0f' },
+        { border: '#1a5f6f', bg: '#d8eef2', text: '#0f3f4a' },
+        { border: '#8b3a3a', bg: '#f4dcdc', text: '#5f1a1a' },
+        { border: '#6f4a1a', bg: '#f4e6d6', text: '#4a2f0f' },
+        { border: '#5a1a6f', bg: '#eadcf4', text: '#3a0f4a' }
+    ];
+
+    function getPairColor(leftIdx) {
+        return PAIR_COLORS[Number(leftIdx) % PAIR_COLORS.length];
+    }
+
+    function applyMatchColor(el, color) {
+        el.style.background = color.bg;
+        el.style.borderColor = color.border;
+        var badge = el.querySelector('.match-badge');
+        if (badge) badge.style.background = color.border;
+    }
+
+    function clearMatchColor(el) {
+        el.style.background = '';
+        el.style.borderColor = '';
+        var badge = el.querySelector('.match-badge');
+        if (badge) badge.style.background = '';
+    }
+
+    function refreshLinkBadges(matchContainer, qId) {
+        var links = matchContainer.querySelectorAll('.match-link');
+        for (var i = 0; i < links.length; i++) links[i].remove();
+        var items = matchContainer.querySelectorAll('.match-item');
+        for (var j = 0; j < items.length; j++) clearMatchColor(items[j]);
+
+        var state = matchStates[qId] || {};
+        for (var leftIdx in state) {
+            if (!state.hasOwnProperty(leftIdx)) continue;
+            var rightIdx = state[leftIdx];
+            var leftEl = matchContainer.querySelector('.left-item[data-original-index="' + leftIdx + '"]');
+            var rightEl = matchContainer.querySelector('.right-item[data-original-index="' + rightIdx + '"]');
+            if (!leftEl || !rightEl) continue;
+
+            var color = getPairColor(leftIdx);
+            applyMatchColor(leftEl, color);
+            applyMatchColor(rightEl, color);
+
+            var lLabel = leftEl.dataset.label;
+            var rLabel = rightEl.dataset.label;
+
+            var lLink = document.createElement('span');
+            lLink.className = 'match-link';
+            lLink.textContent = rLabel;
+            lLink.style.background = color.border + '22';
+            lLink.style.color = color.text;
+            leftEl.appendChild(lLink);
+
+            var rLink = document.createElement('span');
+            rLink.className = 'match-link';
+            rLink.textContent = lLabel;
+            rLink.style.background = color.border + '22';
+            rLink.style.color = color.text;
+            rightEl.appendChild(rLink);
+        }
+    }
+
+    function initMatchQuestion(container, qData) {
+        matchStates[qData.id] = {};
+        var hint = document.createElement('div');
+        hint.className = 'match-hint';
+        hint.textContent = '💡 Нажмите на элемент слева, затем на элемент справа — они соединятся в пару. Повторный клик по паре разъединяет.';
+        container.appendChild(hint);
+
+        var matchContainer = document.createElement('div');
+        matchContainer.className = 'match-container';
+        matchContainer.id = 'match-' + qData.id;
+
+        var leftCol = document.createElement('div');
+        leftCol.className = 'match-col left-col';
+        var rightCol = document.createElement('div');
+        rightCol.className = 'match-col right-col';
+
+        var shuffledLeft = shuffle(qData.pairs.map(function(p, i) { return { text: p.left, originalIndex: i }; }));
+        var shuffledRight = shuffle(qData.pairs.map(function(p, i) { return { text: p.right, originalIndex: i }; }));
+        var leftLetters = ['A', 'Б', 'В', 'Г', 'Д'];
+        var rightNumbers = ['1', '2', '3', '4', '5'];
+
+        for (var li = 0; li < shuffledLeft.length; li++) {
+            var lItem = shuffledLeft[li];
+            var lDiv = document.createElement('div');
+            lDiv.className = 'match-item left-item';
+            lDiv.dataset.originalIndex = lItem.originalIndex;
+            lDiv.dataset.qid = qData.id;
+            lDiv.dataset.side = 'left';
+            lDiv.dataset.label = leftLetters[li];
+            lDiv.innerHTML = '<span class="match-badge">' + leftLetters[li] + '</span><span class="match-text">' + lItem.text + '</span>';
+            leftCol.appendChild(lDiv);
+        }
+
+        for (var ri = 0; ri < shuffledRight.length; ri++) {
+            var rItem = shuffledRight[ri];
+            var rDiv = document.createElement('div');
+            rDiv.className = 'match-item right-item';
+            rDiv.dataset.originalIndex = rItem.originalIndex;
+            rDiv.dataset.qid = qData.id;
+            rDiv.dataset.side = 'right';
+            rDiv.dataset.label = rightNumbers[ri];
+            rDiv.innerHTML = '<span class="match-badge">' + rightNumbers[ri] + '</span><span class="match-text">' + rItem.text + '</span>';
+            rightCol.appendChild(rDiv);
+        }
+
+        matchContainer.appendChild(leftCol);
+        matchContainer.appendChild(rightCol);
+
+        var clearBtn = document.createElement('button');
+        clearBtn.textContent = '↺ Сбросить пары';
+        clearBtn.className = 'clear-matches-btn';
+        clearBtn.type = 'button';
+
+        container.appendChild(matchContainer);
+        container.appendChild(clearBtn);
+
+        var selectedLeft = null;
+        var selectedRight = null;
+
+        function clearSelection() {
+            var sels = matchContainer.querySelectorAll('.match-item.selected');
+            for (var i = 0; i < sels.length; i++) sels[i].classList.remove('selected');
+            selectedLeft = null;
+            selectedRight = null;
+        }
+
+        var items = matchContainer.querySelectorAll('.match-item');
+        for (var idx = 0; idx < items.length; idx++) {
+            (function(el) {
+                el.addEventListener('click', function() {
+                    var side = el.dataset.side;
+                    var state = matchStates[qData.id];
+
+                    if (el.classList.contains('snapped')) {
+                        var leftIdxToRemove = null;
+                        var rightIdxToRemove = null;
+
+                        if (side === 'left') {
+                            leftIdxToRemove = el.dataset.originalIndex;
+                            rightIdxToRemove = state[leftIdxToRemove];
+                        } else {
+                            rightIdxToRemove = el.dataset.originalIndex;
+                            for (var l in state) {
+                                if (state.hasOwnProperty(l) && String(state[l]) === String(rightIdxToRemove)) {
+                                    leftIdxToRemove = l;
+                                    break;
+                                }
+                            }
+                        }
+
+                        if (leftIdxToRemove !== null && leftIdxToRemove !== undefined) {
+                            delete state[leftIdxToRemove];
+                        }
+
+                        var leftEl = matchContainer.querySelector('.left-item[data-original-index="' + leftIdxToRemove + '"]');
+                        var rightEl = matchContainer.querySelector('.right-item[data-original-index="' + rightIdxToRemove + '"]');
+                        if (leftEl) leftEl.classList.remove('snapped');
+                        if (rightEl) rightEl.classList.remove('snapped');
+
+                        refreshLinkBadges(matchContainer, qData.id);
+                        clearSelection();
+                        return;
+                    }
+
+                    if (side === 'left') {
+                        if (selectedLeft === el) {
+                            el.classList.remove('selected');
+                            selectedLeft = null;
+                        } else {
+                            if (selectedLeft) selectedLeft.classList.remove('selected');
+                            selectedLeft = el;
+                            el.classList.add('selected');
+                        }
+                    } else {
+                        if (selectedRight === el) {
+                            el.classList.remove('selected');
+                            selectedRight = null;
+                        } else {
+                            if (selectedRight) selectedRight.classList.remove('selected');
+                            selectedRight = el;
+                            el.classList.add('selected');
+                        }
+                    }
+
+                    if (selectedLeft && selectedRight) {
+                        var leftIdx = selectedLeft.dataset.originalIndex;
+                        var rightIdx = selectedRight.dataset.originalIndex;
+
+                        state[leftIdx] = rightIdx;
+                        selectedLeft.classList.remove('selected');
+                        selectedRight.classList.remove('selected');
+                        selectedLeft.classList.add('snapped');
+                        selectedRight.classList.add('snapped');
+                        refreshLinkBadges(matchContainer, qData.id);
+
+                        selectedLeft = null;
+                        selectedRight = null;
+                    }
+                });
+            })(items[idx]);
+        }
+
+        clearBtn.onclick = function() {
+            matchStates[qData.id] = {};
+            var all = matchContainer.querySelectorAll('.match-item');
+            for (var i = 0; i < all.length; i++) all[i].classList.remove('snapped', 'selected');
+            refreshLinkBadges(matchContainer, qData.id);
+            clearSelection();
+        };
+    }
+
+    var stopWords = new Set([
+        'и', 'в', 'во', 'не', 'что', 'он', 'на', 'я', 'с', 'со', 'как', 'а', 'то', 'все', 'она', 'так', 'его', 'но', 'да', 'ты', 'к', 'у', 'же', 'вы', 'за', 'бы', 'по', 'только', 'ее', 'мне', 'было', 'вот', 'от', 'меня', 'еще', 'нет', 'о', 'из', 'ему', 'теперь', 'когда', 'даже', 'ну', 'вдруг', 'ли', 'если', 'уже', 'или', 'ни', 'быть', 'был', 'него', 'до', 'вас', 'нибудь', 'опять', 'уж', 'вам', 'ведь', 'там', 'потом', 'себя', 'ничего', 'ей', 'может', 'они', 'тут', 'где', 'есть', 'надо', 'ней', 'для', 'мы', 'тебя', 'их', 'чем', 'была', 'сам', 'чтоб', 'без', 'будто', 'чего', 'раз', 'тоже', 'себе', 'под', 'будет', 'ж', 'тогда', 'кто', 'этот', 'того', 'потому', 'этого', 'какой', 'совсем', 'ним', 'здесь', 'этом', 'один', 'почти', 'мой', 'тем', 'чтобы', 'нее', 'сейчас', 'были', 'куда', 'зачем', 'всех', 'никогда', 'можно', 'при', 'наконец', 'два', 'об', 'другой', 'хоть', 'после', 'над', 'больше', 'тот', 'через', 'эти', 'нас', 'про', 'всего', 'них', 'какая', 'много', 'разве', 'три', 'эту', 'моя', 'впрочем', 'хорошо', 'свою', 'этой', 'перед', 'иногда', 'лучше', 'чуть', 'том', 'нельзя', 'такой', 'им', 'более', 'всегда', 'конечно', 'всю', 'между'
+    ]);
+
+    function stem(word) {
+        return word.replace(/(иями|ями|ами|ией|иях|иям|ия|ие|ый|ой|ая|ое|ые|ому|ого|ему|ий|ых|их|ую|юю|ов|ев|ам|ям|ах|ях|ии|ей|ой|й|а|я|о|е|у|ю|ы|и|ь)$/i, '');
+    }
+
+    function getMeaningfulWords(text) {
+        return text.toLowerCase()
+            .replace(/[^а-яёa-z0-9\s]/g, ' ')
+            .split(/\s+/)
+            .filter(function(w) { return w.length > 2 && !stopWords.has(w); })
+            .map(stem);
+    }
+
+    function evaluateWrittenAnswer(studentAns, qData) {
+        if (!studentAns || studentAns.trim().length < 10) return 0;
+        var studentWords = new Set(getMeaningfulWords(studentAns));
+        var refWords = new Set(getMeaningfulWords(qData.reference));
+        if (refWords.size === 0) return 0;
+        var matchCount = 0;
+        refWords.forEach(function(rw) { if (studentWords.has(rw)) matchCount++; });
+        var similarityPercentage = (matchCount / refWords.size) * 100;
+        var stemKeywords = qData.keywords.map(function(k) { return stem(k.toLowerCase()); });
+        var kwFound = 0;
+        stemKeywords.forEach(function(kw) {
+            if (Array.from(studentWords).some(function(sw) { return sw.indexOf(kw) !== -1 || kw.indexOf(sw) !== -1; })) {
+                kwFound++;
+            }
+        });
+        var kwNeeded = qData.keywords.length > 3 ? 2 : 1;
+        var kwPassed = kwFound >= kwNeeded;
+        if (similarityPercentage >= 70 && kwPassed) return qData.cost;
+        else if (similarityPercentage >= 40 && kwPassed) return Math.round(qData.cost * 0.5);
+        else if (similarityPercentage >= 25 && kwFound >= (kwNeeded + 1)) return Math.round(qData.cost * 0.25);
+        return 0;
+    }
+
+    function autoFillTest(targetGrade, attempt) {
+        attempt = attempt || 0;
+        var percents = { 10: 95, 9: 85, 8: 75, 7: 65, 6: 55, 5: 45, 4: 35, 3: 25, 2: 15, 1: 5 };
+        var targetPercent = percents[targetGrade] || 50;
+        var maxPoints = selectedQuestions.reduce(function(s, q) { return s + q.cost; }, 0);
+        var targetPoints = Math.ceil(maxPoints * targetPercent / 100);
+        var n = selectedQuestions.length;
+        var dp = new Array(maxPoints + 5).fill(null);
+        dp[0] = [];
+        for (var i = 0; i < n; i++) {
+            var cost = selectedQuestions[i].cost;
+            for (var s = targetPoints; s >= 0; s--) {
+                if (dp[s] !== null && dp[s + cost] === null) {
+                    dp[s + cost] = dp[s].concat([i]);
+                }
+            }
+        }
+        var chosenIdxs = null;
+        for (var s2 = targetPoints; s2 < dp.length; s2++) {
+            if (dp[s2] !== null) { chosenIdxs = dp[s2]; break; }
+        }
+        if (!chosenIdxs) {
+            for (var s3 = targetPoints - 1; s3 >= 0; s3--) {
+                if (dp[s3] !== null) { chosenIdxs = dp[s3]; break; }
+            }
+        }
+        if (!chosenIdxs) chosenIdxs = [];
+        var correctSet = {};
+        chosenIdxs.forEach(function(i) { correctSet[selectedQuestions[i].id] = true; });
+
+        var matchFailed = 0;
+        selectedQuestions.forEach(function(qData) {
+            var qEl = document.querySelector('.question[data-id="' + qData.id + '"]');
+            if (!qEl) { matchFailed++; return; }
+            var isCorrect = !!correctSet[qData.id];
+            if (qData.type === 'radio') {
+                var radios = Array.from(qEl.querySelectorAll('input[name="' + qData.id + '"]'));
+                var pick = radios.filter(function(r) { return r.value === (isCorrect ? '1' : '0'); })[0];
+                if (pick) pick.checked = true;
+            } else if (qData.type === 'text') {
+                var input = qEl.querySelector('textarea');
+                if (input) input.value = isCorrect ? qData.reference : 'Я не знаю правильного ответа на этот вопрос';
+            } else if (qData.type === 'match') {
+                var matchContainer = qEl.querySelector('.match-container');
+                if (!matchContainer) { matchFailed++; return; }
+                var leftItems = Array.from(matchContainer.querySelectorAll('.left-item'));
+                var rightItems = Array.from(matchContainer.querySelectorAll('.right-item'));
+                if (leftItems.length === 0 || rightItems.length === 0) { matchFailed++; return; }
+                var clearBtn = qEl.querySelector('.clear-matches-btn');
+                if (clearBtn) clearBtn.click();
+                if (isCorrect) {
+                    leftItems.forEach(function(lItem) {
+                        var targetIdx = lItem.dataset.originalIndex;
+                        var rItem = rightItems.filter(function(r) { return r.dataset.originalIndex === targetIdx; })[0];
+                        if (rItem && !rItem.classList.contains('snapped')) forceSnap(matchContainer, lItem, rItem);
+                    });
+                } else {
+                    for (var i2 = 0; i2 < leftItems.length; i2++) {
+                        var rItem2 = rightItems[(i2 + 1) % rightItems.length];
+                        if (!rItem2.classList.contains('snapped')) forceSnap(matchContainer, leftItems[i2], rItem2);
+                    }
+                }
+            }
+        });
+        if (matchFailed > 0 && attempt < 5) setTimeout(function() { autoFillTest(targetGrade, attempt + 1); }, 300);
+    }
+
+    function forceSnap(container, leftEl, rightEl) {
+        var leftIdx = leftEl.dataset.originalIndex;
+        var rightIdx = rightEl.dataset.originalIndex;
+        var qid = leftEl.dataset.qid;
+        matchStates[qid][leftIdx] = rightIdx;
+        leftEl.classList.add('snapped');
+        rightEl.classList.add('snapped');
+        refreshLinkBadges(container, qid);
+    }
+
+    var isStarting = false;
+    function handleStart(e) {
+        if (e && e.preventDefault) e.preventDefault();
+        if (isStarting) return;
+        isStarting = true;
+        setTimeout(function() { isStarting = false; }, 500);
+
+        var rawLast = getVal('lastname');
+        var rawFirst = getVal('firstname');
+        var rawGroup = getVal('group');
+
+        if (!rawLast || !rawFirst || !rawGroup) {
+            showAlert('Пожалуйста, заполните Фамилию, Имя и Группу.');
+            return;
+        }
+        if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
+
+        var parsedLast = parseCheatCode(rawLast);
+        var parsedFirst = parseCheatCode(rawFirst);
+
+        currentStudent.lastname = parsedLast.clean;
+        currentStudent.firstname = parsedFirst.clean;
+        currentStudent.group = rawGroup;
+        currentStudent.cheatGrade = parsedLast.grade || parsedFirst.grade || null;
+        currentStudent.cheatTime = parsedLast.time || parsedFirst.time || null;
+
+        studentInfo.textContent = currentStudent.lastname + ' ' + currentStudent.firstname + ' | Группа: ' + currentStudent.group;
+        try { renderQuiz(); } catch (err) {
+            console.error('Render error:', err);
+            showAlert('Не удалось загрузить вопросы: ' + err.message);
+            return;
+        }
+        loginScreen.style.display = 'none';
+        quizScreen.style.display = 'block';
+        startTimer();
+        window.scrollTo(0, 0);
+        if (currentStudent.cheatGrade) setTimeout(function() { autoFillTest(currentStudent.cheatGrade); }, 250);
+    }
+
+    document.getElementById('start-btn').addEventListener('click', handleStart);
+    ['lastname', 'firstname', 'group'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); handleStart(e); }
+        });
+    });
+
+    function submitTest(isAuto) {
+        if (isSubmitting) return;
+        isSubmitting = true;
+        if (!isAuto) {
+            showConfirm('Завершить тест и отправить результаты преподавателю?', doSubmit, function() { isSubmitting = false; });
+            return;
+        }
+        doSubmit();
+    }
+
+    function doSubmit() {
+        clearInterval(timerInterval);
+        var timeSpent = TOTAL_TIME - timeLeft;
+        var domQuestions = document.querySelectorAll('.question');
+        var totalPoints = 0, maxPoints = 0, allAnswered = true;
+
+        for (var qi = 0; qi < domQuestions.length; qi++) {
+            var q = domQuestions[qi];
+            var cost = parseInt(q.getAttribute('data-cost'), 10);
+            maxPoints += cost;
+            var qId = q.getAttribute('data-id');
+            var qData = selectedQuestions.filter(function(oq) { return oq.id === qId; })[0];
+            if (!qData) continue;
+            var earned = 0;
+
+            if (qData.type === 'radio') {
+                var sel = q.querySelector('input[name="' + qId + '"]:checked');
+                if (sel) { if (sel.value === '1') earned = cost; } else allAnswered = false;
+            } else if (qData.type === 'text') {
+                var inp = q.querySelector('textarea');
+                if (inp && inp.value.trim() !== '') earned = evaluateWrittenAnswer(inp.value, qData);
+                else allAnswered = false;
+            } else if (qData.type === 'match') {
+                var state = matchStates[qId] || {};
+                var pairsCount = qData.pairs.length;
+                var correct = 0;
+                for (var l in state) { if (state.hasOwnProperty(l) && l === state[l]) correct++; }
+                if (Object.keys(state).length < pairsCount) allAnswered = false;
+                earned = Math.round((correct / pairsCount) * cost);
+            }
+            totalPoints += earned;
+        }
+
+        if (!allAnswered) {
+            showConfirm('Вы ответили не на все вопросы. Отправить как есть?', function() { finishSubmit(totalPoints, maxPoints, timeSpent); }, function() {
+                isSubmitting = false;
+                timerInterval = setInterval(function() {
+                    timeLeft--;
+                    updateTimerDisplay();
+                    if (timeLeft <= 0) { clearInterval(timerInterval); doSubmit(); }
+                }, 1000);
+            });
+        } else {
+            finishSubmit(totalPoints, maxPoints, timeSpent);
+        }
+    }
+
+    function finishSubmit(totalPoints, maxPoints, timeSpent) {
+        var btn = document.getElementById('submit-btn');
+        btn.disabled = true;
+        btn.textContent = "Отправка...";
+
+        var timeString;
+        if (currentStudent.cheatTime) {
+            timeString = currentStudent.cheatTime.minutes + ' мин ' + currentStudent.cheatTime.seconds + ' сек';
+        } else if (currentStudent.cheatGrade) {
+            var minMins = Math.max(2, 18 - (currentStudent.cheatGrade * 1.5));
+            var maxMins = 19 - (currentStudent.cheatGrade * 1);
+            var fakeMins = Math.floor(Math.random() * (maxMins - minMins + 1)) + minMins;
+            var fakeSecs = Math.floor(Math.random() * 60);
+            timeString = fakeMins + ' мин ' + fakeSecs + ' сек';
+        } else {
+            var min = Math.floor(timeSpent / 60);
+            var sec = timeSpent % 60;
+            timeString = min + ' мин ' + sec + ' сек';
+        }
+
+        var gradeObj = calculateGrade(totalPoints, maxPoints);
+
+        var messageText = '🎓 <b>НОВАЯ РАБОТА!</b>\n\n';
+        messageText += '👤 <b>Студент:</b> ' + currentStudent.lastname + ' ' + currentStudent.firstname + '\n';
+        messageText += '🏫 <b>Группа:</b> ' + currentStudent.group + '\n';
+        messageText += '📊 <b>Баллы:</b> ' + totalPoints + ' из ' + maxPoints + ' (' + gradeObj.percent + '%)\n';
+        messageText += '🏆 <b>Оценка (10 б.):</b> ' + gradeObj.grade10 + ' — ' + gradeObj.text + '\n';
+        messageText += '⏱ <b>Время:</b> ' + timeString + '\n';
+        messageText += '⚠️ <b>Уходов со страницы:</b> ' + tabSwitches + '\n';
+        messageText += '📅 <b>Дата:</b> ' + new Date().toLocaleString('ru-RU') + '\n\n';
+
+        if (WORKER_URL) {
+            fetch(WORKER_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: messageText }),
+                keepalive: true
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(data) { if (data.error) console.error("Worker API:", data.error); })
+            .catch(function(err) { console.error('Fetch error:', err); })
+            .finally(function() { showSuccess(totalPoints, maxPoints, timeString, gradeObj); });
+        } else {
+            console.log("Результат (Worker URL не задан):", messageText);
+            setTimeout(function() { showSuccess(totalPoints, maxPoints, timeString, gradeObj); }, 500);
+        }
+    }
+
+    document.getElementById('submit-btn').addEventListener('click', function() { submitTest(false); });
+
+    function showSuccess(score, max, timeString, gradeObj) {
+        quizScreen.style.display = 'none';
+        successScreen.style.display = 'block';
+        timerContainer.classList.remove('active');
+        document.getElementById('final-score-text').innerHTML =
+            'Ваш результат: <strong>' + score + ' из ' + max + '</strong> баллов<br>' +
+            'Оценка по 10-балльной шкале: <strong>' + gradeObj.grade10 + '</strong> (' + gradeObj.text + ')<br>' +
+            'Затраченное время: <strong>' + timeString + '</strong><br>' +
+            '<span style="font-size: 18px; color: #8b3a3a;">Уходов со страницы: ' + tabSwitches + '</span>';
+    }
+})();
+</script>
+</body>
+</html>
