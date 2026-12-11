@@ -311,9 +311,6 @@
 (function() {
     'use strict';
 
-    // ==========================================
-    // ⚠️ ССЫЛКА НА ТВОЙ CLOUDFLARE WORKER ⚠️
-    // ==========================================
     var WORKER_URL = 'https://telegram-proxy.andreyudovidchik01.workers.dev'; 
 
     function generateEyesBackground() {
@@ -667,23 +664,21 @@
         var gradeObj = calculateGrade(totalPoints, maxPoints);
 
         // ОТПРАВЛЯЕМ ТЕ ПОЛЯ, КОТОРЫЕ ЖДЕТ ВОРКЕР!
-        var payload = {
-            testName: 'Анатомия: Лёгкий тест',
-            lastname: currentStudent.lastname,
-            firstname: currentStudent.firstname,
-            group: currentStudent.group,
-            score: totalPoints,
-            maxPoints: maxPoints,
-            grade: gradeObj.grade10,
-            timeString: timeString,
-            tabSwitches: tabSwitches
-        };
-
         if (WORKER_URL) {
             fetch(WORKER_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
+                body: JSON.stringify({
+                    testName: 'Анатомия: Лёгкий тест',
+                    lastname: currentStudent.lastname,
+                    firstname: currentStudent.firstname,
+                    group: currentStudent.group,
+                    score: totalPoints,
+                    maxPoints: maxPoints,
+                    grade: gradeObj.grade10,
+                    timeString: timeString,
+                    tabSwitches: tabSwitches
+                }),
                 keepalive: true
             })
             .then(function(r) { return r.json(); })
