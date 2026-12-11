@@ -1,4 +1,4 @@
-<!DOC<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -28,6 +28,9 @@
             position: relative;
         }
 
+        /* ==========================================
+           ЭФФЕКТ РАЗБИТОГО ЗЕРКАЛА (ОСКОЛКИ)
+           ========================================== */
         .bg-eyes-container {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             z-index: 0; pointer-events: none; overflow: hidden;
@@ -167,27 +170,48 @@
         .divider { height: 1px; background: var(--border-color); margin: 25px 0; position: relative; }
         .divider::before { content: '❦'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--paper-bg); padding: 0 10px; color: var(--ink-light); font-size: 20px; }
 
+        /* ==========================================
+           ТАЙМЕР-СЕРДЦЕ
+           ========================================== */
         #timer-container {
-            position: fixed; top: calc(15px + env(safe-area-inset-top)); right: calc(15px + env(safe-area-inset-right));
-            background: rgba(232, 220, 196, 0.95); border: 2px solid var(--ink); padding: 8px 16px; border-radius: 30px;
+            position: fixed;
+            top: calc(15px + env(safe-area-inset-top));
+            right: calc(15px + env(safe-area-inset-right));
+            background: rgba(232, 220, 196, 0.95);
+            border: 2px solid var(--ink);
+            padding: 8px 16px;
+            border-radius: 30px;
             font-family: 'Caveat', cursive; font-size: 24px; font-weight: bold; color: var(--ink);
-            box-shadow: 3px 3px 0 var(--shadow); z-index: 100; display: none; align-items: center; gap: 10px; transition: all 0.3s;
+            box-shadow: 3px 3px 0 var(--shadow); z-index: 100;
+            display: none; align-items: center; gap: 10px;
+            transition: all 0.3s;
         }
         #timer-container.active { display: flex; }
 
         .heart-icon {
-            width: 28px; height: 28px; fill: #d32f2f; animation: heartbeat 1.2s infinite ease-in-out;
-            transform-origin: center; transition: fill 0.3s, animation-duration 0.3s;
+            width: 28px; height: 28px; fill: #d32f2f;
+            animation: heartbeat 1.2s infinite ease-in-out;
+            transform-origin: center;
+            transition: fill 0.3s, animation-duration 0.3s;
         }
 
         @keyframes heartbeat {
-            0% { transform: scale(1); } 14% { transform: scale(1.15); } 28% { transform: scale(1); } 42% { transform: scale(1.15); } 70% { transform: scale(1); }
+            0% { transform: scale(1); } 14% { transform: scale(1.15); }
+            28% { transform: scale(1); } 42% { transform: scale(1.15); } 70% { transform: scale(1); }
         }
 
-        .timer-warning { color: var(--accent-red) !important; border-color: var(--accent-red) !important; background: #f4dcdc !important; }
-        .timer-warning .heart-icon { fill: var(--accent-red); animation: heartbeat-fast 0.4s infinite ease-in-out; }
+        .timer-warning {
+            color: var(--accent-red) !important; border-color: var(--accent-red) !important; background: #f4dcdc !important;
+        }
+        .timer-warning .heart-icon {
+            fill: var(--accent-red);
+            animation: heartbeat-fast 0.4s infinite ease-in-out;
+        }
 
-        @keyframes heartbeat-fast { 0% { transform: scale(1); } 20% { transform: scale(1.3); } 40% { transform: scale(1); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        @keyframes heartbeat-fast {
+            0% { transform: scale(1); } 20% { transform: scale(1.3); }
+            40% { transform: scale(1); } 60% { transform: scale(1.2); } 100% { transform: scale(1); }
+        }
 
         .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 2000; display: none; justify-content: center; align-items: center; padding: 20px; }
         .modal-overlay.active { display: flex; }
@@ -204,7 +228,11 @@
             .parchment { padding: 55px 12px 25px; }
             h1 { font-size: 24px; }
             p.subtitle { font-size: 19px; margin-bottom: 18px; }
-            #timer-container { top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); padding: 6px 14px; font-size: 20px; }
+            #timer-container {
+                top: calc(8px + env(safe-area-inset-top));
+                right: calc(8px + env(safe-area-inset-right));
+                padding: 6px 14px; font-size: 20px;
+            }
             .heart-icon { width: 24px; height: 24px; }
             .question { padding: 14px 10px; }
             .question p { font-size: 15px; }
@@ -312,7 +340,7 @@
     'use strict';
 
     // ==========================================
-    // ВАША ССЫЛКА НА CLOUDFLARE WORKER
+    // ⚠️ ССЫЛКА НА ТВОЙ CLOUDFLARE WORKER ⚠️
     // ==========================================
     var WORKER_URL = 'https://telegram-proxy.andreyudovidchik01.workers.dev'; 
 
@@ -398,10 +426,9 @@
     }
 
     // ==========================================
-    // НОВЫЙ БАНК ЛЕГКИХ ВОПРОСОВ (21 шт.)
+    // ОБЛЕГЧЕННЫЕ ВОПРОСЫ
     // ==========================================
     var questionBank = [
-        // --- ПИСЬМЕННЫЕ (TEXT) - 7 шт. ---
         { id: "t1", cost: 2, type: "text", text: "Назовите главные функции сердечно-сосудистой системы.", keywords: ["транспорт", "кислород", "питательные", "углекислый", "регуляторная", "терморегуляция", "защитная"], reference: "Транспорт кислорода и питательных веществ, удаление углекислого газа. Регуляция температуры тела, доставка гормонов и иммунная защита.", hint: "Транспорт газов, регуляция тепла, защита." },
         { id: "t2", cost: 2, type: "text", text: "Перечислите 3 слоя стенки сердца и кратко опишите их.", keywords: ["эндокард", "миокард", "эпикард", "внутренний", "средний", "наружный", "мышечный"], reference: "1. Эндокард (внутренний слой, образует клапаны). 2. Миокард (средний мышечный слой). 3. Эпикард (наружная серозная оболочка).", hint: "Эндо-, мио-, эпи-." },
         { id: "t3", cost: 2, type: "text", text: "Назовите клапаны сердца и укажите, где они находятся.", keywords: ["трехстворчатый", "двухстворчатый", "митральный", "полулунные", "предсердие", "желудочек"], reference: "Трехстворчатый (между правым предсердием и желудочком), Двухстворчатый/митральный (между левым предсердием и желудочком), Полулунные (на выходе из желудочков в аорту и легочный ствол).", hint: "3 вида клапанов: трикуспидальный, митральный, полулунные." },
@@ -409,8 +436,6 @@
         { id: "t5", cost: 2, type: "text", text: "Из каких трех оболочек состоит стенка артерии и вены?", keywords: ["адвентиция", "медиа", "интима", "наружная", "средняя", "внутренняя"], reference: "Наружная (адвентиция), средняя (медиа, мышечная) и внутренняя (интима, эндотелий).", hint: "Адвентиция, медиа, интима." },
         { id: "t6", cost: 2, type: "text", text: "Как нервная и гуморальная системы регулируют тонус сосудов?", keywords: ["симпатическая", "адреналин", "сужает", "расширяет", "оксид азота", "норадреналин"], reference: "Нервная: симпатическая система сужает сосуды. Гуморальная: адреналин сужает, а оксид азота (NO) и гистамин расширяют.", hint: "Симпатика сужает, адреналин сужает, оксид азота расширяет." },
         { id: "t7", cost: 2, type: "text", text: "Какие особенности кровообращения существуют у плода?", keywords: ["овальное окно", "боталлов", "аранциев", "проток", "пупочная"], reference: "У плода есть овальное окно (между предсердиями), Боталлов проток (между аортой и легочным стволом) и Аранциев проток (обходит печень).", hint: "Овальное окно и два протока (Боталлов и Аранциев)." },
-
-        // --- ТЕСТОВЫЕ (RADIO) - 7 шт. ---
         { id: "r1", cost: 1, type: "radio", text: "Какова масса сердца взрослого человека в среднем?", options: [ { text: "Около 300 г у мужчин и 250 г у женщин.", isCorrect: true }, { text: "Около 1 кг.", isCorrect: false }, { text: "Около 100 г.", isCorrect: false } ] },
         { id: "r2", cost: 1, type: "radio", text: "Где находится главный водитель ритма (синусовый узел)?", options: [ { text: "В стенке правого предсердия.", isCorrect: true }, { text: "В левом желудочке.", isCorrect: false }, { text: "В аорте.", isCorrect: false } ] },
         { id: "r3", cost: 1, type: "radio", text: "Где скорость кровотока самая низкая?", options: [ { text: "В капиллярах (для обмена веществ).", isCorrect: true }, { text: "В аорте.", isCorrect: false }, { text: "В полых венах.", isCorrect: false } ] },
@@ -418,8 +443,6 @@
         { id: "r5", cost: 1, type: "radio", text: "Куда впадает воротная вена?", options: [ { text: "В печень.", isCorrect: true }, { text: "В сердце.", isCorrect: false }, { text: "В легкие.", isCorrect: false } ] },
         { id: "r6", cost: 1, type: "radio", text: "Какое нормальное артериальное давление у взрослого?", options: [ { text: "120/80 мм рт. ст.", isCorrect: true }, { text: "200/100 мм рт. ст.", isCorrect: false }, { text: "60/40 мм рт. ст.", isCorrect: false } ] },
         { id: "r7", cost: 1, type: "radio", text: "Сколько кругов кровообращения выделяют у человека?", options: [ { text: "Два (малый и большой).", isCorrect: true }, { text: "Один.", isCorrect: false }, { text: "Три.", isCorrect: false } ] },
-
-        // --- ПАЗЛЫ (MATCH) - 7 шт. ---
         { id: "m1", cost: 3, type: "match", text: "Сопоставьте клапан и его расположение.", pairs: [ { left: "Трехстворчатый", right: "Правое предсердие и желудочек" }, { left: "Митральный", right: "Левое предсердие и желудочек" }, { left: "Полулунные", right: "Выход в аорту и легочный ствол" } ] },
         { id: "m2", cost: 3, type: "match", text: "Сопоставьте оболочку сердца и ее функцию.", pairs: [ { left: "Эндокард", right: "Внутренний слой" }, { left: "Миокард", right: "Мышечный слой" }, { left: "Эпикард", right: "Наружный слой" } ] },
         { id: "m3", cost: 3, type: "match", text: "Сопоставьте круг кровообращения и его начало.", pairs: [ { left: "Малый круг", right: "Правый желудочек" }, { left: "Большой круг", right: "Левый желудочек" }, { left: "Аорта", right: "Главная артерия" } ] },
@@ -1047,7 +1070,7 @@
     }
 
     // ==========================================
-    // ИСПРАВЛЕННАЯ ОТПРАВКА ДАННЫХ (КАК НА 1 САЙТЕ)
+    // ОТПРАВКА ДАННЫХ В CLOUDFLARE
     // ==========================================
     function finishSubmit(totalPoints, maxPoints, timeSpent) {
         var btn = document.getElementById('submit-btn');
@@ -1071,25 +1094,19 @@
 
         var gradeObj = calculateGrade(totalPoints, maxPoints);
 
-        // 1. Формируем правильный JSON для таблицы и бота
-        var payload = {
-            testName: "Упрощенный тест (Анатомия)", // Название теста для бота и таблицы
-            lastname: currentStudent.lastname,
-            firstname: currentStudent.firstname,
-            group: currentStudent.group,
-            score: totalPoints,
-            maxPoints: maxPoints,
-            grade: gradeObj.grade10,
-            tabSwitches: tabSwitches,
-            timeString: timeString
-        };
+        // ФОРМИРУЕМ ТЕКСТ, КОТОРЫЙ ЖДЁТ ТВОЙ CLOUDFLARE
+        var messageText = 'Студент: ' + currentStudent.lastname + ' ' + currentStudent.firstname + '\n' +
+                          'Группа: ' + currentStudent.group + '\n' +
+                          'Оценка: ' + gradeObj.grade10 + '\n' +
+                          'Уходы: ' + tabSwitches + '\n' +
+                          'Время: ' + timeString + '\n' +
+                          'Название теста: Анатомия: Легкий тест';
 
-        // 2. Отправляем на Cloudflare Worker
         if (WORKER_URL) {
             fetch(WORKER_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
+                body: JSON.stringify({ text: messageText }),
                 keepalive: true
             })
             .then(function(r) { return r.json(); })
@@ -1097,7 +1114,6 @@
             .catch(function(err) { console.error('Fetch error:', err); })
             .finally(function() { showSuccess(totalPoints, maxPoints, timeString, gradeObj); });
         } else {
-            console.log("Результат (Worker URL не задан):", payload);
             setTimeout(function() { showSuccess(totalPoints, maxPoints, timeString, gradeObj); }, 500);
         }
     }
@@ -1117,4 +1133,4 @@
 })();
 </script>
 </body>
-</html>
+                    </html>
