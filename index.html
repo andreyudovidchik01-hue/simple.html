@@ -665,17 +665,18 @@
         }
 
         var gradeObj = calculateGrade(totalPoints, maxPoints);
-        var shortTime = pad2(Math.floor(timeSpent / 60)) + ':' + pad2(timeSpent % 60);
 
+        // ОТПРАВЛЯЕМ ТЕ ПОЛЯ, КОТОРЫЕ ЖДЕТ ВОРКЕР!
         var payload = {
-            subject: 'Анатомия: Лёгкий тест',
-            student: currentStudent.lastname + ' ' + currentStudent.firstname,
+            testName: 'Анатомия: Лёгкий тест',
+            lastname: currentStudent.lastname,
+            firstname: currentStudent.firstname,
             group: currentStudent.group,
-            score: totalPoints + ' из ' + maxPoints + ' (' + gradeObj.percent + '%)',
+            score: totalPoints,
+            maxPoints: maxPoints,
             grade: gradeObj.grade10,
-            time: shortTime,
-            seconds: timeSpent,
-            switches: tabSwitches
+            timeString: timeString,
+            tabSwitches: tabSwitches
         };
 
         if (WORKER_URL) {
