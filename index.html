@@ -644,6 +644,9 @@
         else finishSubmit(totalPoints, maxPoints, timeSpent);
     }
 
+    // ==========================================
+    // ИСПРАВЛЕННЫЙ БЛОК ОТПРАВКИ (БЕЗ ДУБЛЕЙ)
+    // ==========================================
     function finishSubmit(totalPoints, maxPoints, timeSpent) {
         var btn = document.getElementById('submit-btn'); 
         btn.disabled = true; 
@@ -665,17 +668,18 @@
         }
 
         var gradeObj = calculateGrade(totalPoints, maxPoints);
+        var shortTime = pad2(Math.floor(timeSpent / 60)) + ':' + pad2(timeSpent % 60);
 
+        // Отправляем именно те поля, которые ждет обновленный воркер!
         var payload = {
-            testName: "Анатомия: Легкий тест",
-            lastname: currentStudent.lastname,
-            firstname: currentStudent.firstname,
+            subject: 'Анатомия: Лёгкий тест',
+            student: currentStudent.lastname + ' ' + currentStudent.firstname,
             group: currentStudent.group,
-            score: totalPoints,
-            maxPoints: maxPoints,
+            score: totalPoints + ' из ' + maxPoints + ' (' + gradeObj.percent + '%)',
             grade: gradeObj.grade10,
-            tabSwitches: tabSwitches,
-            timeString: timeString
+            time: shortTime,
+            seconds: timeSpent,
+            switches: tabSwitches
         };
 
         if (WORKER_URL) {
