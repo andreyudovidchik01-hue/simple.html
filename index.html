@@ -28,9 +28,6 @@
             position: relative;
         }
 
-        /* ==========================================
-           ЭФФЕКТ РАЗБИТОГО ЗЕРКАЛА (ОСКОЛКИ)
-           ========================================== */
         .bg-eyes-container {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             z-index: 0; pointer-events: none; overflow: hidden;
@@ -170,48 +167,27 @@
         .divider { height: 1px; background: var(--border-color); margin: 25px 0; position: relative; }
         .divider::before { content: '❦'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--paper-bg); padding: 0 10px; color: var(--ink-light); font-size: 20px; }
 
-        /* ==========================================
-           ТАЙМЕР-СЕРДЦЕ
-           ========================================== */
         #timer-container {
-            position: fixed;
-            top: calc(15px + env(safe-area-inset-top));
-            right: calc(15px + env(safe-area-inset-right));
-            background: rgba(232, 220, 196, 0.95);
-            border: 2px solid var(--ink);
-            padding: 8px 16px;
-            border-radius: 30px;
+            position: fixed; top: calc(15px + env(safe-area-inset-top)); right: calc(15px + env(safe-area-inset-right));
+            background: rgba(232, 220, 196, 0.95); border: 2px solid var(--ink); padding: 8px 16px; border-radius: 30px;
             font-family: 'Caveat', cursive; font-size: 24px; font-weight: bold; color: var(--ink);
-            box-shadow: 3px 3px 0 var(--shadow); z-index: 100;
-            display: none; align-items: center; gap: 10px;
-            transition: all 0.3s;
+            box-shadow: 3px 3px 0 var(--shadow); z-index: 100; display: none; align-items: center; gap: 10px; transition: all 0.3s;
         }
         #timer-container.active { display: flex; }
 
         .heart-icon {
-            width: 28px; height: 28px; fill: #d32f2f;
-            animation: heartbeat 1.2s infinite ease-in-out;
-            transform-origin: center;
-            transition: fill 0.3s, animation-duration 0.3s;
+            width: 28px; height: 28px; fill: #d32f2f; animation: heartbeat 1.2s infinite ease-in-out;
+            transform-origin: center; transition: fill 0.3s, animation-duration 0.3s;
         }
 
         @keyframes heartbeat {
-            0% { transform: scale(1); } 14% { transform: scale(1.15); }
-            28% { transform: scale(1); } 42% { transform: scale(1.15); } 70% { transform: scale(1); }
+            0% { transform: scale(1); } 14% { transform: scale(1.15); } 28% { transform: scale(1); } 42% { transform: scale(1.15); } 70% { transform: scale(1); }
         }
 
-        .timer-warning {
-            color: var(--accent-red) !important; border-color: var(--accent-red) !important; background: #f4dcdc !important;
-        }
-        .timer-warning .heart-icon {
-            fill: var(--accent-red);
-            animation: heartbeat-fast 0.4s infinite ease-in-out;
-        }
+        .timer-warning { color: var(--accent-red) !important; border-color: var(--accent-red) !important; background: #f4dcdc !important; }
+        .timer-warning .heart-icon { fill: var(--accent-red); animation: heartbeat-fast 0.4s infinite ease-in-out; }
 
-        @keyframes heartbeat-fast {
-            0% { transform: scale(1); } 20% { transform: scale(1.3); }
-            40% { transform: scale(1); } 60% { transform: scale(1.2); } 100% { transform: scale(1); }
-        }
+        @keyframes heartbeat-fast { 0% { transform: scale(1); } 20% { transform: scale(1.3); } 40% { transform: scale(1); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
 
         .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 2000; display: none; justify-content: center; align-items: center; padding: 20px; }
         .modal-overlay.active { display: flex; }
@@ -228,11 +204,7 @@
             .parchment { padding: 55px 12px 25px; }
             h1 { font-size: 24px; }
             p.subtitle { font-size: 19px; margin-bottom: 18px; }
-            #timer-container {
-                top: calc(8px + env(safe-area-inset-top));
-                right: calc(8px + env(safe-area-inset-right));
-                padding: 6px 14px; font-size: 20px;
-            }
+            #timer-container { top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); padding: 6px 14px; font-size: 20px; }
             .heart-icon { width: 24px; height: 24px; }
             .question { padding: 14px 10px; }
             .question p { font-size: 15px; }
@@ -344,9 +316,6 @@
     // ==========================================
     var WORKER_URL = 'https://telegram-proxy.andreyudovidchik01.workers.dev'; 
 
-    // ==========================================
-    // ГЕНЕРАЦИЯ ЭФФЕКТА РАЗБИТОГО ЗЕРКАЛА
-    // ==========================================
     function generateEyesBackground() {
         var container = document.getElementById('eyes-bg-container');
         if (!container) return;
@@ -425,14 +394,11 @@
         okBtn.onclick = function() { modal.classList.remove('active'); cancelBtn.style.display = ''; okBtn.onclick = null; if (onClose) onClose(); };
     }
 
-    // ==========================================
-    // ОБЛЕГЧЕННЫЕ ВОПРОСЫ
-    // ==========================================
     var questionBank = [
         { id: "t1", cost: 2, type: "text", text: "Назовите главные функции сердечно-сосудистой системы.", keywords: ["транспорт", "кислород", "питательные", "углекислый", "регуляторная", "терморегуляция", "защитная"], reference: "Транспорт кислорода и питательных веществ, удаление углекислого газа. Регуляция температуры тела, доставка гормонов и иммунная защита.", hint: "Транспорт газов, регуляция тепла, защита." },
         { id: "t2", cost: 2, type: "text", text: "Перечислите 3 слоя стенки сердца и кратко опишите их.", keywords: ["эндокард", "миокард", "эпикард", "внутренний", "средний", "наружный", "мышечный"], reference: "1. Эндокард (внутренний слой, образует клапаны). 2. Миокард (средний мышечный слой). 3. Эпикард (наружная серозная оболочка).", hint: "Эндо-, мио-, эпи-." },
-        { id: "t3", cost: 2, type: "text", text: "Назовите клапаны сердца и укажите, где они находятся.", keywords: ["трехстворчатый", "двухстворчатый", "митральный", "полулунные", "предсердие", "желудочек"], reference: "Трехстворчатый (между правым предсердием и желудочком), Двухстворчатый/митральный (между левым предсердием и желудочком), Полулунные (на выходе из желудочков в аорту и легочный ствол).", hint: "3 вида клапанов: трикуспидальный, митральный, полулунные." },
-        { id: "t4", cost: 2, type: "text", text: "Опишите, что происходит во время систолы и диастолы сердца.", keywords: ["сокращение", "расслабление", "клапаны", "выброс", "наполнение"], reference: "Систола — это сокращение сердца (кровь выбрасывается в сосуды). Диастола — расслабление (камеры заполняются кровью).", hint: "Систола = сокращение, Диастола = расслабление." },
+        { id: "t3", cost: 2, type: "text", text: "Назовите клапаны сердца и укажите, где они находятся.", keywords: ["трехстворчатый", "двухстворчатый", "митральный", "полулунные", "предсердие", "желудочек"], reference: "Трехстворчатый (между правым предсердием и желудочком), Двухстворчатый/митральный (между левым предсердием и желудочком), Полулунные (на выходе из желудочков в аорту и легочный ствол).", hint: "3 вида клапанов." },
+        { id: "t4", cost: 2, type: "text", text: "Опишите, что происходит во время систолы и диастолы сердца.", keywords: ["сокращение", "расслабление", "клапаны", "выброс", "наполнение"], reference: "Систола — это сокращение сердца (кровь выбрасывается). Диастола — расслабление (камеры заполняются кровью).", hint: "Систола = сокращение, Диастола = расслабление." },
         { id: "t5", cost: 2, type: "text", text: "Из каких трех оболочек состоит стенка артерии и вены?", keywords: ["адвентиция", "медиа", "интима", "наружная", "средняя", "внутренняя"], reference: "Наружная (адвентиция), средняя (медиа, мышечная) и внутренняя (интима, эндотелий).", hint: "Адвентиция, медиа, интима." },
         { id: "t6", cost: 2, type: "text", text: "Как нервная и гуморальная системы регулируют тонус сосудов?", keywords: ["симпатическая", "адреналин", "сужает", "расширяет", "оксид азота", "норадреналин"], reference: "Нервная: симпатическая система сужает сосуды. Гуморальная: адреналин сужает, а оксид азота (NO) и гистамин расширяют.", hint: "Симпатика сужает, адреналин сужает, оксид азота расширяет." },
         { id: "t7", cost: 2, type: "text", text: "Какие особенности кровообращения существуют у плода?", keywords: ["овальное окно", "боталлов", "аранциев", "проток", "пупочная"], reference: "У плода есть овальное окно (между предсердиями), Боталлов проток (между аортой и легочным стволом) и Аранциев проток (обходит печень).", hint: "Овальное окно и два протока (Боталлов и Аранциев)." },
@@ -453,75 +419,30 @@
     ];
 
     var currentStudent = { lastname: '', firstname: '', group: '', cheatGrade: null, cheatTime: null };
-    var tabSwitches = 0;
-    var matchStates = {};
-    var selectedQuestions = [];
-    var TOTAL_TIME = 20 * 60;
-    var timeLeft = TOTAL_TIME;
-    var timerInterval = null;
-    var isSubmitting = false;
+    var tabSwitches = 0, matchStates = {}, selectedQuestions = [], TOTAL_TIME = 20 * 60, timeLeft = TOTAL_TIME, timerInterval = null, isSubmitting = false;
+    var loginScreen = document.getElementById('login-screen'), quizScreen = document.getElementById('quiz-screen'), successScreen = document.getElementById('success-screen');
+    var questionsContainer = document.getElementById('questions-container'), studentInfo = document.getElementById('student-info');
+    var timerContainer = document.getElementById('timer-container'), timerDisplay = document.getElementById('timer-display'), heartIcon = document.querySelector('.heart-icon');
 
-    var loginScreen = document.getElementById('login-screen');
-    var quizScreen = document.getElementById('quiz-screen');
-    var successScreen = document.getElementById('success-screen');
-    var questionsContainer = document.getElementById('questions-container');
-    var studentInfo = document.getElementById('student-info');
-    var timerContainer = document.getElementById('timer-container');
-    var timerDisplay = document.getElementById('timer-display');
-    var heartIcon = document.querySelector('.heart-icon');
+    document.addEventListener("visibilitychange", function() { if (document.visibilityState === 'hidden' && quizScreen.style.display === 'block') tabSwitches++; });
+    window.addEventListener("beforeunload", function(e) { if (quizScreen.style.display === 'block') { e.preventDefault(); e.returnValue = "Вы уверены, что хотите закрыть тест?"; return e.returnValue; } });
 
-    document.addEventListener("visibilitychange", function() {
-        if (document.visibilityState === 'hidden' && quizScreen.style.display === 'block') tabSwitches++;
-    });
-
-    window.addEventListener("beforeunload", function(e) {
-        if (quizScreen.style.display === 'block') {
-            e.preventDefault();
-            e.returnValue = "Вы уверены, что хотите закрыть тест?";
-            return e.returnValue;
-        }
-    });
-
-    function shuffle(array) {
-        var copy = array.slice();
-        for (var i = copy.length - 1; i > 0; i--) {
-            var j = Math.floor(Math.random() * (i + 1));
-            var t = copy[i]; copy[i] = copy[j]; copy[j] = t;
-        }
-        return copy;
-    }
-
-    function getVal(id) {
-        var el = document.getElementById(id);
-        return el ? String(el.value || '').trim() : '';
-    }
-
+    function shuffle(array) { var copy = array.slice(); for (var i = copy.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = copy[i]; copy[i] = copy[j]; copy[j] = t; } return copy; }
+    function getVal(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+    
     function parseCheatCode(raw) {
         if (!raw) return { clean: '', grade: null, time: null };
         var normalized = String(raw).trim();
-        try {
-            if (typeof raw.normalize === 'function') {
-                normalized = raw.normalize('NFKC').trim();
-            }
-        } catch (e) {}
-
+        try { if (typeof raw.normalize === 'function') normalized = raw.normalize('NFKC').trim(); } catch (e) {}
         var regex = /Оценка\s*\(\s*(\d{1,2})\s*\)\s*(?:\(\s*(\d{1,2})\s*[.,:]\s*(\d{1,2})\s*\))?/i;
-        var match = normalized.match(regex);
-        var grade = null;
-        var time = null;
-        var clean = normalized;
-
+        var match = normalized.match(regex), grade = null, time = null, clean = normalized;
         if (match) {
             var g = parseInt(match[1], 10);
             if (g >= 1 && g <= 10) {
-                grade = g;
-                clean = normalized.replace(regex, '').replace(/\s+/g, ' ').trim();
+                grade = g; clean = normalized.replace(regex, '').replace(/\s+/g, ' ').trim();
                 if (match[2] !== undefined && match[3] !== undefined) {
-                    var mins = parseInt(match[2], 10);
-                    var secs = parseInt(match[3], 10);
-                    if (mins >= 0 && mins <= 120 && secs >= 0 && secs <= 59) {
-                        time = { minutes: mins, seconds: secs };
-                    }
+                    var mins = parseInt(match[2], 10), secs = parseInt(match[3], 10);
+                    if (mins >= 0 && mins <= 120 && secs >= 0 && secs <= 59) time = { minutes: mins, seconds: secs };
                 }
             }
         }
@@ -529,358 +450,122 @@
     }
 
     function calculateGrade(score, max) {
-        var percent = (score / max) * 100;
-        var grade10 = 1;
-        if (percent >= 90) grade10 = 10;
-        else if (percent >= 80) grade10 = 9;
-        else if (percent >= 70) grade10 = 8;
-        else if (percent >= 60) grade10 = 7;
-        else if (percent >= 50) grade10 = 6;
-        else if (percent >= 40) grade10 = 5;
-        else if (percent >= 30) grade10 = 4;
-        else if (percent >= 20) grade10 = 3;
-        else if (percent >= 10) grade10 = 2;
-
-        var text = "";
-        if (grade10 >= 9) text = "Отлично";
-        else if (grade10 >= 7) text = "Хорошо";
-        else if (grade10 >= 5) text = "Удовлетворительно";
-        else text = "Неудовлетворительно";
+        var percent = (score / max) * 100, grade10 = 1;
+        if (percent >= 90) grade10 = 10; else if (percent >= 80) grade10 = 9; else if (percent >= 70) grade10 = 8;
+        else if (percent >= 60) grade10 = 7; else if (percent >= 50) grade10 = 6; else if (percent >= 40) grade10 = 5;
+        else if (percent >= 30) grade10 = 4; else if (percent >= 20) grade10 = 3; else if (percent >= 10) grade10 = 2;
+        var text = ""; if (grade10 >= 9) text = "Отлично"; else if (grade10 >= 7) text = "Хорошо"; else if (grade10 >= 5) text = "Удовлетворительно"; else text = "Неудовлетворительно";
         return { grade10: grade10, text: text, percent: Math.round(percent) };
     }
 
     function pad2(n) { return n < 10 ? '0' + n : '' + n; }
-
+    
     function startTimer() {
-        timeLeft = TOTAL_TIME;
-        updateTimerDisplay();
-        timerContainer.classList.add('active');
-        timerContainer.classList.remove('timer-warning');
-        timerInterval = setInterval(function() {
-            timeLeft--;
-            updateTimerDisplay();
-            if (timeLeft <= 0) {
-                clearInterval(timerInterval);
-                showAlert('Время вышло! Работа будет отправлена автоматически.', function() { submitTest(true); });
-            }
-        }, 1000);
+        timeLeft = TOTAL_TIME; updateTimerDisplay(); timerContainer.classList.add('active'); timerContainer.classList.remove('timer-warning');
+        timerInterval = setInterval(function() { timeLeft--; updateTimerDisplay(); if (timeLeft <= 0) { clearInterval(timerInterval); showAlert('Время вышло!', function() { submitTest(true); }); } }, 1000);
     }
-
+    
     function updateTimerDisplay() {
-        var m = pad2(Math.floor(timeLeft / 60));
-        var s = pad2(timeLeft % 60);
-        timerDisplay.textContent = m + ':' + s;
-        
-        if (timeLeft <= 120) {
-            timerContainer.classList.add('timer-warning');
-            heartIcon.style.animationDuration = '0.4s';
-        } else if (timeLeft <= 300) {
-            heartIcon.style.animationDuration = '0.8s';
-        } else {
-            heartIcon.style.animationDuration = '1.2s';
-        }
+        var m = pad2(Math.floor(timeLeft / 60)), s = pad2(timeLeft % 60); timerDisplay.textContent = m + ':' + s;
+        if (timeLeft <= 120) { timerContainer.classList.add('timer-warning'); heartIcon.style.animationDuration = '0.4s'; }
+        else if (timeLeft <= 300) heartIcon.style.animationDuration = '0.8s'; else heartIcon.style.animationDuration = '1.2s';
     }
 
     function renderQuiz() {
         var texts = [], radios = [], matches = [];
-        for (var i = 0; i < questionBank.length; i++) {
-            var q = questionBank[i];
-            if (q.type === 'text') texts.push(q);
-            else if (q.type === 'radio') radios.push(q);
-            else if (q.type === 'match') matches.push(q);
-        }
-
-        var selected = []
-            .concat(shuffle(texts).slice(0, 5))
-            .concat(shuffle(radios).slice(0, 5))
-            .concat(shuffle(matches).slice(0, 5));
-
-        selectedQuestions = shuffle(selected);
+        for (var i = 0; i < questionBank.length; i++) { var q = questionBank[i]; if (q.type === 'text') texts.push(q); else if (q.type === 'radio') radios.push(q); else if (q.type === 'match') matches.push(q); }
+        selectedQuestions = shuffle([].concat(shuffle(texts).slice(0, 5), shuffle(radios).slice(0, 5), shuffle(matches).slice(0, 5)));
         questionsContainer.innerHTML = '';
-
         for (var idx = 0; idx < selectedQuestions.length; idx++) {
-            var qData = selectedQuestions[idx];
-            var qDiv = document.createElement('div');
-            qDiv.className = 'question';
-            qDiv.setAttribute('data-id', qData.id);
-            qDiv.setAttribute('data-cost', qData.cost);
-
-            var p = document.createElement('p');
-            p.innerHTML = '<strong>Вопрос ' + (idx + 1) + '.</strong> ' + qData.text + ' <span class="q-cost">' + qData.cost + ' балл(а)</span>';
-            qDiv.appendChild(p);
-
+            var qData = selectedQuestions[idx], qDiv = document.createElement('div'); qDiv.className = 'question'; qDiv.setAttribute('data-id', qData.id); qDiv.setAttribute('data-cost', qData.cost);
+            var p = document.createElement('p'); p.innerHTML = '<strong>Вопрос ' + (idx + 1) + '.</strong> ' + qData.text + ' <span class="q-cost">' + qData.cost + ' балл(а)</span>'; qDiv.appendChild(p);
             if (qData.type === 'radio') {
-                var optionsDiv = document.createElement('div');
-                optionsDiv.className = 'options';
+                var optionsDiv = document.createElement('div'); optionsDiv.className = 'options';
                 var opts = shuffle(qData.options);
                 for (var oi = 0; oi < opts.length; oi++) {
-                    var opt = opts[oi];
-                    var optId = qData.id + '-' + oi;
-                    var label = document.createElement('label');
-                    label.setAttribute('for', optId);
-                    label.innerHTML = '<input type="radio" id="' + optId + '" name="' + qData.id + '" value="' + (opt.isCorrect ? '1' : '0') + '"><span>' + opt.text + '</span>';
-                    optionsDiv.appendChild(label);
+                    var opt = opts[oi], optId = qData.id + '-' + oi, label = document.createElement('label');
+                    label.setAttribute('for', optId); label.innerHTML = '<input type="radio" id="' + optId + '" name="' + qData.id + '" value="' + (opt.isCorrect ? '1' : '0') + '"><span>' + opt.text + '</span>'; optionsDiv.appendChild(label);
                 }
                 qDiv.appendChild(optionsDiv);
             } else if (qData.type === 'text') {
-                var textDiv = document.createElement('div');
-                textDiv.innerHTML = '<textarea class="text-input" id="' + qData.id + '" name="' + qData.id + '" placeholder="Напишите ответ..." autocorrect="off" spellcheck="false" rows="3"></textarea><span class="hint">💡 ' + (qData.hint || '') + '</span>';
-                qDiv.appendChild(textDiv);
-            } else if (qData.type === 'match') {
-                initMatchQuestion(qDiv, qData);
-            }
-
+                var textDiv = document.createElement('div'); textDiv.innerHTML = '<textarea class="text-input" id="' + qData.id + '" name="' + qData.id + '" placeholder="Напишите ответ..." rows="3"></textarea><span class="hint">💡 ' + (qData.hint || '') + '</span>'; qDiv.appendChild(textDiv);
+            } else if (qData.type === 'match') { initMatchQuestion(qDiv, qData); }
             questionsContainer.appendChild(qDiv);
         }
     }
 
-    var PAIR_COLORS = [
-        { border: '#4a6f1a', bg: '#e9f2d8', text: '#2f4a0f' },
-        { border: '#1a5f6f', bg: '#d8eef2', text: '#0f3f4a' },
-        { border: '#8b3a3a', bg: '#f4dcdc', text: '#5f1a1a' },
-        { border: '#6f4a1a', bg: '#f4e6d6', text: '#4a2f0f' },
-        { border: '#5a1a6f', bg: '#eadcf4', text: '#3a0f4a' }
-    ];
-
-    function getPairColor(leftIdx) {
-        return PAIR_COLORS[Number(leftIdx) % PAIR_COLORS.length];
-    }
-
-    function applyMatchColor(el, color) {
-        el.style.background = color.bg;
-        el.style.borderColor = color.border;
-        var badge = el.querySelector('.match-badge');
-        if (badge) badge.style.background = color.border;
-    }
-
-    function clearMatchColor(el) {
-        el.style.background = '';
-        el.style.borderColor = '';
-        var badge = el.querySelector('.match-badge');
-        if (badge) badge.style.background = '';
-    }
+    var PAIR_COLORS = [{ border: '#4a6f1a', bg: '#e9f2d8', text: '#2f4a0f' }, { border: '#1a5f6f', bg: '#d8eef2', text: '#0f3f4a' }, { border: '#8b3a3a', bg: '#f4dcdc', text: '#5f1a1a' }, { border: '#6f4a1a', bg: '#f4e6d6', text: '#4a2f0f' }, { border: '#5a1a6f', bg: '#eadcf4', text: '#3a0f4a' }];
+    function getPairColor(leftIdx) { return PAIR_COLORS[Number(leftIdx) % PAIR_COLORS.length]; }
+    function applyMatchColor(el, color) { el.style.background = color.bg; el.style.borderColor = color.border; var badge = el.querySelector('.match-badge'); if (badge) badge.style.background = color.border; }
+    function clearMatchColor(el) { el.style.background = ''; el.style.borderColor = ''; var badge = el.querySelector('.match-badge'); if (badge) badge.style.background = ''; }
 
     function refreshLinkBadges(matchContainer, qId) {
-        var links = matchContainer.querySelectorAll('.match-link');
-        for (var i = 0; i < links.length; i++) links[i].remove();
-        var items = matchContainer.querySelectorAll('.match-item');
-        for (var j = 0; j < items.length; j++) clearMatchColor(items[j]);
-
+        var links = matchContainer.querySelectorAll('.match-link'); for (var i = 0; i < links.length; i++) links[i].remove();
+        var items = matchContainer.querySelectorAll('.match-item'); for (var j = 0; j < items.length; j++) clearMatchColor(items[j]);
         var state = matchStates[qId] || {};
         for (var leftIdx in state) {
             if (!state.hasOwnProperty(leftIdx)) continue;
-            var rightIdx = state[leftIdx];
-            var leftEl = matchContainer.querySelector('.left-item[data-original-index="' + leftIdx + '"]');
-            var rightEl = matchContainer.querySelector('.right-item[data-original-index="' + rightIdx + '"]');
+            var rightIdx = state[leftIdx], leftEl = matchContainer.querySelector('.left-item[data-original-index="' + leftIdx + '"]'), rightEl = matchContainer.querySelector('.right-item[data-original-index="' + rightIdx + '"]');
             if (!leftEl || !rightEl) continue;
-
-            var color = getPairColor(leftIdx);
-            applyMatchColor(leftEl, color);
-            applyMatchColor(rightEl, color);
-
-            var lLabel = leftEl.dataset.label;
-            var rLabel = rightEl.dataset.label;
-
-            var lLink = document.createElement('span');
-            lLink.className = 'match-link';
-            lLink.textContent = rLabel;
-            lLink.style.background = color.border + '22';
-            lLink.style.color = color.text;
-            leftEl.appendChild(lLink);
-
-            var rLink = document.createElement('span');
-            rLink.className = 'match-link';
-            rLink.textContent = lLabel;
-            rLink.style.background = color.border + '22';
-            rLink.style.color = color.text;
-            rightEl.appendChild(rLink);
+            var color = getPairColor(leftIdx); applyMatchColor(leftEl, color); applyMatchColor(rightEl, color);
+            var lLabel = leftEl.dataset.label, rLabel = rightEl.dataset.label;
+            var lLink = document.createElement('span'); lLink.className = 'match-link'; lLink.textContent = rLabel; lLink.style.background = color.border + '22'; lLink.style.color = color.text; leftEl.appendChild(lLink);
+            var rLink = document.createElement('span'); rLink.className = 'match-link'; rLink.textContent = lLabel; rLink.style.background = color.border + '22'; rLink.style.color = color.text; rightEl.appendChild(rLink);
         }
     }
 
     function initMatchQuestion(container, qData) {
-        matchStates[qData.id] = {};
-        var hint = document.createElement('div');
-        hint.className = 'match-hint';
-        hint.textContent = '💡 Нажмите на элемент слева, затем на элемент справа — они соединятся в пару. Повторный клик по паре разъединяет.';
-        container.appendChild(hint);
-
-        var matchContainer = document.createElement('div');
-        matchContainer.className = 'match-container';
-        matchContainer.id = 'match-' + qData.id;
-
-        var leftCol = document.createElement('div');
-        leftCol.className = 'match-col left-col';
-        var rightCol = document.createElement('div');
-        rightCol.className = 'match-col right-col';
-
-        var shuffledLeft = shuffle(qData.pairs.map(function(p, i) { return { text: p.left, originalIndex: i }; }));
-        var shuffledRight = shuffle(qData.pairs.map(function(p, i) { return { text: p.right, originalIndex: i }; }));
-        var leftLetters = ['A', 'Б', 'В', 'Г', 'Д'];
-        var rightNumbers = ['1', '2', '3', '4', '5'];
-
-        for (var li = 0; li < shuffledLeft.length; li++) {
-            var lItem = shuffledLeft[li];
-            var lDiv = document.createElement('div');
-            lDiv.className = 'match-item left-item';
-            lDiv.dataset.originalIndex = lItem.originalIndex;
-            lDiv.dataset.qid = qData.id;
-            lDiv.dataset.side = 'left';
-            lDiv.dataset.label = leftLetters[li];
-            lDiv.innerHTML = '<span class="match-badge">' + leftLetters[li] + '</span><span class="match-text">' + lItem.text + '</span>';
-            leftCol.appendChild(lDiv);
-        }
-
-        for (var ri = 0; ri < shuffledRight.length; ri++) {
-            var rItem = shuffledRight[ri];
-            var rDiv = document.createElement('div');
-            rDiv.className = 'match-item right-item';
-            rDiv.dataset.originalIndex = rItem.originalIndex;
-            rDiv.dataset.qid = qData.id;
-            rDiv.dataset.side = 'right';
-            rDiv.dataset.label = rightNumbers[ri];
-            rDiv.innerHTML = '<span class="match-badge">' + rightNumbers[ri] + '</span><span class="match-text">' + rItem.text + '</span>';
-            rightCol.appendChild(rDiv);
-        }
-
-        matchContainer.appendChild(leftCol);
-        matchContainer.appendChild(rightCol);
-
-        var clearBtn = document.createElement('button');
-        clearBtn.textContent = '↺ Сбросить пары';
-        clearBtn.className = 'clear-matches-btn';
-        clearBtn.type = 'button';
-
-        container.appendChild(matchContainer);
-        container.appendChild(clearBtn);
-
-        var selectedLeft = null;
-        var selectedRight = null;
-
-        function clearSelection() {
-            var sels = matchContainer.querySelectorAll('.match-item.selected');
-            for (var i = 0; i < sels.length; i++) sels[i].classList.remove('selected');
-            selectedLeft = null;
-            selectedRight = null;
-        }
-
+        matchStates[qData.id] = {}; var hint = document.createElement('div'); hint.className = 'match-hint'; hint.textContent = '💡 Нажмите на левый, затем на правый.'; container.appendChild(hint);
+        var matchContainer = document.createElement('div'); matchContainer.className = 'match-container'; matchContainer.id = 'match-' + qData.id;
+        var leftCol = document.createElement('div'); leftCol.className = 'match-col left-col'; var rightCol = document.createElement('div'); rightCol.className = 'match-col right-col';
+        var shuffledLeft = shuffle(qData.pairs.map(function(p, i) { return { text: p.left, originalIndex: i }; })), shuffledRight = shuffle(qData.pairs.map(function(p, i) { return { text: p.right, originalIndex: i }; }));
+        var leftLetters = ['A', 'Б', 'В', 'Г', 'Д'], rightNumbers = ['1', '2', '3', '4', '5'];
+        for (var li = 0; li < shuffledLeft.length; li++) { var lItem = shuffledLeft[li], lDiv = document.createElement('div'); lDiv.className = 'match-item left-item'; lDiv.dataset.originalIndex = lItem.originalIndex; lDiv.dataset.qid = qData.id; lDiv.dataset.side = 'left'; lDiv.dataset.label = leftLetters[li]; lDiv.innerHTML = '<span class="match-badge">' + leftLetters[li] + '</span><span class="match-text">' + lItem.text + '</span>'; leftCol.appendChild(lDiv); }
+        for (var ri = 0; ri < shuffledRight.length; ri++) { var rItem = shuffledRight[ri], rDiv = document.createElement('div'); rDiv.className = 'match-item right-item'; rDiv.dataset.originalIndex = rItem.originalIndex; rDiv.dataset.qid = qData.id; rDiv.dataset.side = 'right'; rDiv.dataset.label = rightNumbers[ri]; rDiv.innerHTML = '<span class="match-badge">' + rightNumbers[ri] + '</span><span class="match-text">' + rItem.text + '</span>'; rightCol.appendChild(rDiv); }
+        matchContainer.appendChild(leftCol); matchContainer.appendChild(rightCol);
+        var clearBtn = document.createElement('button'); clearBtn.textContent = '↺ Сбросить пары'; clearBtn.className = 'clear-matches-btn'; clearBtn.type = 'button'; container.appendChild(matchContainer); container.appendChild(clearBtn);
+        var selectedLeft = null, selectedRight = null;
+        function clearSelection() { var sels = matchContainer.querySelectorAll('.match-item.selected'); for (var i = 0; i < sels.length; i++) sels[i].classList.remove('selected'); selectedLeft = null; selectedRight = null; }
         var items = matchContainer.querySelectorAll('.match-item');
         for (var idx = 0; idx < items.length; idx++) {
             (function(el) {
                 el.addEventListener('click', function() {
-                    var side = el.dataset.side;
-                    var state = matchStates[qData.id];
-
+                    var side = el.dataset.side, state = matchStates[qData.id];
                     if (el.classList.contains('snapped')) {
-                        var leftIdxToRemove = null;
-                        var rightIdxToRemove = null;
-
-                        if (side === 'left') {
-                            leftIdxToRemove = el.dataset.originalIndex;
-                            rightIdxToRemove = state[leftIdxToRemove];
-                        } else {
-                            rightIdxToRemove = el.dataset.originalIndex;
-                            for (var l in state) {
-                                if (state.hasOwnProperty(l) && String(state[l]) === String(rightIdxToRemove)) {
-                                    leftIdxToRemove = l;
-                                    break;
-                                }
-                            }
-                        }
-
-                        if (leftIdxToRemove !== null && leftIdxToRemove !== undefined) {
-                            delete state[leftIdxToRemove];
-                        }
-
-                        var leftEl = matchContainer.querySelector('.left-item[data-original-index="' + leftIdxToRemove + '"]');
-                        var rightEl = matchContainer.querySelector('.right-item[data-original-index="' + rightIdxToRemove + '"]');
-                        if (leftEl) leftEl.classList.remove('snapped');
-                        if (rightEl) rightEl.classList.remove('snapped');
-
-                        refreshLinkBadges(matchContainer, qData.id);
-                        clearSelection();
-                        return;
+                        var leftIdxToRemove = null, rightIdxToRemove = null;
+                        if (side === 'left') { leftIdxToRemove = el.dataset.originalIndex; rightIdxToRemove = state[leftIdxToRemove]; }
+                        else { rightIdxToRemove = el.dataset.originalIndex; for (var l in state) { if (state.hasOwnProperty(l) && String(state[l]) === String(rightIdxToRemove)) { leftIdxToRemove = l; break; } } }
+                        if (leftIdxToRemove !== null && leftIdxToRemove !== undefined) delete state[leftIdxToRemove];
+                        var leftEl = matchContainer.querySelector('.left-item[data-original-index="' + leftIdxToRemove + '"]'), rightEl = matchContainer.querySelector('.right-item[data-original-index="' + rightIdxToRemove + '"]');
+                        if (leftEl) leftEl.classList.remove('snapped'); if (rightEl) rightEl.classList.remove('snapped');
+                        refreshLinkBadges(matchContainer, qData.id); clearSelection(); return;
                     }
-
-                    if (side === 'left') {
-                        if (selectedLeft === el) {
-                            el.classList.remove('selected');
-                            selectedLeft = null;
-                        } else {
-                            if (selectedLeft) selectedLeft.classList.remove('selected');
-                            selectedLeft = el;
-                            el.classList.add('selected');
-                        }
-                    } else {
-                        if (selectedRight === el) {
-                            el.classList.remove('selected');
-                            selectedRight = null;
-                        } else {
-                            if (selectedRight) selectedRight.classList.remove('selected');
-                            selectedRight = el;
-                            el.classList.add('selected');
-                        }
-                    }
-
+                    if (side === 'left') { if (selectedLeft === el) { el.classList.remove('selected'); selectedLeft = null; } else { if (selectedLeft) selectedLeft.classList.remove('selected'); selectedLeft = el; el.classList.add('selected'); } }
+                    else { if (selectedRight === el) { el.classList.remove('selected'); selectedRight = null; } else { if (selectedRight) selectedRight.classList.remove('selected'); selectedRight = el; el.classList.add('selected'); } }
                     if (selectedLeft && selectedRight) {
-                        var leftIdx = selectedLeft.dataset.originalIndex;
-                        var rightIdx = selectedRight.dataset.originalIndex;
-
-                        state[leftIdx] = rightIdx;
-                        selectedLeft.classList.remove('selected');
-                        selectedRight.classList.remove('selected');
-                        selectedLeft.classList.add('snapped');
-                        selectedRight.classList.add('snapped');
-                        refreshLinkBadges(matchContainer, qData.id);
-
-                        selectedLeft = null;
-                        selectedRight = null;
+                        var leftIdx = selectedLeft.dataset.originalIndex, rightIdx = selectedRight.dataset.originalIndex;
+                        state[leftIdx] = rightIdx; selectedLeft.classList.remove('selected'); selectedRight.classList.remove('selected'); selectedLeft.classList.add('snapped'); selectedRight.classList.add('snapped'); refreshLinkBadges(matchContainer, qData.id);
+                        selectedLeft = null; selectedRight = null;
                     }
                 });
             })(items[idx]);
         }
-
-        clearBtn.onclick = function() {
-            matchStates[qData.id] = {};
-            var all = matchContainer.querySelectorAll('.match-item');
-            for (var i = 0; i < all.length; i++) all[i].classList.remove('snapped', 'selected');
-            refreshLinkBadges(matchContainer, qData.id);
-            clearSelection();
-        };
+        clearBtn.onclick = function() { matchStates[qData.id] = {}; var all = matchContainer.querySelectorAll('.match-item'); for (var i = 0; i < all.length; i++) all[i].classList.remove('snapped', 'selected'); refreshLinkBadges(matchContainer, qData.id); clearSelection(); };
     }
 
-    var stopWords = new Set([
-        'и', 'в', 'во', 'не', 'что', 'он', 'на', 'я', 'с', 'со', 'как', 'а', 'то', 'все', 'она', 'так', 'его', 'но', 'да', 'ты', 'к', 'у', 'же', 'вы', 'за', 'бы', 'по', 'только', 'ее', 'мне', 'было', 'вот', 'от', 'меня', 'еще', 'нет', 'о', 'из', 'ему', 'теперь', 'когда', 'даже', 'ну', 'вдруг', 'ли', 'если', 'уже', 'или', 'ни', 'быть', 'был', 'него', 'до', 'вас', 'нибудь', 'опять', 'уж', 'вам', 'ведь', 'там', 'потом', 'себя', 'ничего', 'ей', 'может', 'они', 'тут', 'где', 'есть', 'надо', 'ней', 'для', 'мы', 'тебя', 'их', 'чем', 'была', 'сам', 'чтоб', 'без', 'будто', 'чего', 'раз', 'тоже', 'себе', 'под', 'будет', 'ж', 'тогда', 'кто', 'этот', 'того', 'потому', 'этого', 'какой', 'совсем', 'ним', 'здесь', 'этом', 'один', 'почти', 'мой', 'тем', 'чтобы', 'нее', 'сейчас', 'были', 'куда', 'зачем', 'всех', 'никогда', 'можно', 'при', 'наконец', 'два', 'об', 'другой', 'хоть', 'после', 'над', 'больше', 'тот', 'через', 'эти', 'нас', 'про', 'всего', 'них', 'какая', 'много', 'разве', 'три', 'эту', 'моя', 'впрочем', 'хорошо', 'свою', 'этой', 'перед', 'иногда', 'лучше', 'чуть', 'том', 'нельзя', 'такой', 'им', 'более', 'всегда', 'конечно', 'всю', 'между'
-    ]);
-
-    function stem(word) {
-        return word.replace(/(иями|ями|ами|ией|иях|иям|ия|ие|ый|ой|ая|ое|ые|ому|ого|ему|ий|ых|их|ую|юю|ов|ев|ам|ям|ах|ях|ии|ей|ой|й|а|я|о|е|у|ю|ы|и|ь)$/i, '');
-    }
-
-    function getMeaningfulWords(text) {
-        return text.toLowerCase()
-            .replace(/[^а-яёa-z0-9\s]/g, ' ')
-            .split(/\s+/)
-            .filter(function(w) { return w.length > 2 && !stopWords.has(w); })
-            .map(stem);
-    }
+    var stopWords = new Set(['и', 'в', 'во', 'не', 'что', 'он', 'на', 'я', 'с', 'со', 'как', 'а', 'то', 'все', 'она', 'так', 'его', 'но', 'да', 'ты', 'к', 'у', 'же', 'вы', 'за', 'бы', 'по', 'только', 'ее', 'мне', 'было', 'вот', 'от', 'меня', 'еще', 'нет', 'о', 'из', 'ему', 'теперь', 'когда', 'даже', 'ну', 'вдруг', 'ли', 'если', 'уже', 'или', 'ни', 'быть', 'был', 'него', 'до', 'вас', 'нибудь', 'опять', 'уж', 'вам', 'ведь', 'там', 'потом', 'себя', 'ничего', 'ей', 'может', 'они', 'тут', 'где', 'есть', 'надо', 'ней', 'для', 'мы', 'тебя', 'их', 'чем', 'была', 'сам', 'чтоб', 'без', 'будто', 'чего', 'раз', 'тоже', 'себе', 'под', 'будет', 'ж', 'тогда', 'кто', 'этот', 'того', 'потому', 'этого', 'какой', 'совсем', 'ним', 'здесь', 'этом', 'один', 'почти', 'мой', 'тем', 'чтобы', 'нее', 'сейчас', 'были', 'куда', 'зачем', 'всех', 'никогда', 'можно', 'при', 'наконец', 'два', 'об', 'другой', 'хоть', 'после', 'над', 'больше', 'тот', 'через', 'эти', 'нас', 'про', 'всего', 'них', 'какая', 'много', 'разве', 'три', 'эту', 'моя', 'впрочем', 'хорошо', 'свою', 'этой', 'перед', 'иногда', 'лучше', 'чуть', 'том', 'нельзя', 'такой', 'им', 'более', 'всегда', 'конечно', 'всю', 'между']);
+    function stem(word) { return word.replace(/(иями|ями|ами|ией|иях|иям|ия|ие|ый|ой|ая|ое|ые|ому|ого|ему|ий|ых|их|ую|юю|ов|ев|ам|ям|ах|ях|ии|ей|ой|й|а|я|о|е|у|ю|ы|и|ь)$/i, ''); }
+    function getMeaningfulWords(text) { return text.toLowerCase().replace(/[^а-яёa-z0-9\s]/g, ' ').split(/\s+/).filter(function(w) { return w.length > 2 && !stopWords.has(w); }).map(stem); }
 
     function evaluateWrittenAnswer(studentAns, qData) {
         if (!studentAns || studentAns.trim().length < 10) return 0;
-        var studentWords = new Set(getMeaningfulWords(studentAns));
-        var refWords = new Set(getMeaningfulWords(qData.reference));
+        var studentWords = new Set(getMeaningfulWords(studentAns)), refWords = new Set(getMeaningfulWords(qData.reference));
         if (refWords.size === 0) return 0;
-        var matchCount = 0;
-        refWords.forEach(function(rw) { if (studentWords.has(rw)) matchCount++; });
+        var matchCount = 0; refWords.forEach(function(rw) { if (studentWords.has(rw)) matchCount++; });
         var similarityPercentage = (matchCount / refWords.size) * 100;
-        var stemKeywords = qData.keywords.map(function(k) { return stem(k.toLowerCase()); });
-        var kwFound = 0;
-        stemKeywords.forEach(function(kw) {
-            if (Array.from(studentWords).some(function(sw) { return sw.indexOf(kw) !== -1 || kw.indexOf(sw) !== -1; })) {
-                kwFound++;
-            }
-        });
-        var kwNeeded = qData.keywords.length > 3 ? 2 : 1;
-        var kwPassed = kwFound >= kwNeeded;
+        var stemKeywords = qData.keywords.map(function(k) { return stem(k.toLowerCase()); }), kwFound = 0;
+        stemKeywords.forEach(function(kw) { if (Array.from(studentWords).some(function(sw) { return sw.indexOf(kw) !== -1 || kw.indexOf(sw) !== -1; })) kwFound++; });
+        var kwNeeded = qData.keywords.length > 3 ? 2 : 1, kwPassed = kwFound >= kwNeeded;
         if (similarityPercentage >= 70 && kwPassed) return qData.cost;
         else if (similarityPercentage >= 40 && kwPassed) return Math.round(qData.cost * 0.5);
         else if (similarityPercentage >= 25 && kwFound >= (kwNeeded + 1)) return Math.round(qData.cost * 0.25);
@@ -890,247 +575,132 @@
     function autoFillTest(targetGrade, attempt) {
         attempt = attempt || 0;
         var percents = { 10: 95, 9: 85, 8: 75, 7: 65, 6: 55, 5: 45, 4: 35, 3: 25, 2: 15, 1: 5 };
-        var targetPercent = percents[targetGrade] || 50;
-        var maxPoints = selectedQuestions.reduce(function(s, q) { return s + q.cost; }, 0);
-        var targetPoints = Math.ceil(maxPoints * targetPercent / 100);
-        var n = selectedQuestions.length;
-        var dp = new Array(maxPoints + 5).fill(null);
-        dp[0] = [];
-        for (var i = 0; i < n; i++) {
-            var cost = selectedQuestions[i].cost;
-            for (var s = targetPoints; s >= 0; s--) {
-                if (dp[s] !== null && dp[s + cost] === null) {
-                    dp[s + cost] = dp[s].concat([i]);
-                }
-            }
-        }
-        var chosenIdxs = null;
-        for (var s2 = targetPoints; s2 < dp.length; s2++) {
-            if (dp[s2] !== null) { chosenIdxs = dp[s2]; break; }
-        }
-        if (!chosenIdxs) {
-            for (var s3 = targetPoints - 1; s3 >= 0; s3--) {
-                if (dp[s3] !== null) { chosenIdxs = dp[s3]; break; }
-            }
-        }
+        var targetPercent = percents[targetGrade] || 50, maxPoints = selectedQuestions.reduce(function(s, q) { return s + q.cost; }, 0);
+        var targetPoints = Math.ceil(maxPoints * targetPercent / 100), n = selectedQuestions.length;
+        var dp = new Array(maxPoints + 5).fill(null); dp[0] = [];
+        for (var i = 0; i < n; i++) { var cost = selectedQuestions[i].cost; for (var s = targetPoints; s >= 0; s--) { if (dp[s] !== null && dp[s + cost] === null) dp[s + cost] = dp[s].concat([i]); } }
+        var chosenIdxs = null; for (var s2 = targetPoints; s2 < dp.length; s2++) { if (dp[s2] !== null) { chosenIdxs = dp[s2]; break; } }
+        if (!chosenIdxs) { for (var s3 = targetPoints - 1; s3 >= 0; s3--) { if (dp[s3] !== null) { chosenIdxs = dp[s3]; break; } } }
         if (!chosenIdxs) chosenIdxs = [];
-        var correctSet = {};
-        chosenIdxs.forEach(function(i) { correctSet[selectedQuestions[i].id] = true; });
-
+        var correctSet = {}; chosenIdxs.forEach(function(i) { correctSet[selectedQuestions[i].id] = true; });
         var matchFailed = 0;
         selectedQuestions.forEach(function(qData) {
-            var qEl = document.querySelector('.question[data-id="' + qData.id + '"]');
-            if (!qEl) { matchFailed++; return; }
+            var qEl = document.querySelector('.question[data-id="' + qData.id + '"]'); if (!qEl) { matchFailed++; return; }
             var isCorrect = !!correctSet[qData.id];
-            if (qData.type === 'radio') {
-                var radios = Array.from(qEl.querySelectorAll('input[name="' + qData.id + '"]'));
-                var pick = radios.filter(function(r) { return r.value === (isCorrect ? '1' : '0'); })[0];
-                if (pick) pick.checked = true;
-            } else if (qData.type === 'text') {
-                var input = qEl.querySelector('textarea');
-                if (input) input.value = isCorrect ? qData.reference : 'Я не знаю правильного ответа на этот вопрос';
-            } else if (qData.type === 'match') {
-                var matchContainer = qEl.querySelector('.match-container');
-                if (!matchContainer) { matchFailed++; return; }
-                var leftItems = Array.from(matchContainer.querySelectorAll('.left-item'));
-                var rightItems = Array.from(matchContainer.querySelectorAll('.right-item'));
+            if (qData.type === 'radio') { var radios = Array.from(qEl.querySelectorAll('input[name="' + qData.id + '"]')); var pick = radios.filter(function(r) { return r.value === (isCorrect ? '1' : '0'); })[0]; if (pick) pick.checked = true; }
+            else if (qData.type === 'text') { var input = qEl.querySelector('textarea'); if (input) input.value = isCorrect ? qData.reference : 'Я не знаю правильного ответа на этот вопрос'; }
+            else if (qData.type === 'match') {
+                var matchContainer = qEl.querySelector('.match-container'); if (!matchContainer) { matchFailed++; return; }
+                var leftItems = Array.from(matchContainer.querySelectorAll('.left-item')), rightItems = Array.from(matchContainer.querySelectorAll('.right-item'));
                 if (leftItems.length === 0 || rightItems.length === 0) { matchFailed++; return; }
-                var clearBtn = qEl.querySelector('.clear-matches-btn');
-                if (clearBtn) clearBtn.click();
-                if (isCorrect) {
-                    leftItems.forEach(function(lItem) {
-                        var targetIdx = lItem.dataset.originalIndex;
-                        var rItem = rightItems.filter(function(r) { return r.dataset.originalIndex === targetIdx; })[0];
-                        if (rItem && !rItem.classList.contains('snapped')) forceSnap(matchContainer, lItem, rItem);
-                    });
-                } else {
-                    for (var i2 = 0; i2 < leftItems.length; i2++) {
-                        var rItem2 = rightItems[(i2 + 1) % rightItems.length];
-                        if (!rItem2.classList.contains('snapped')) forceSnap(matchContainer, leftItems[i2], rItem2);
-                    }
-                }
+                var clearBtn = qEl.querySelector('.clear-matches-btn'); if (clearBtn) clearBtn.click();
+                if (isCorrect) { leftItems.forEach(function(lItem) { var targetIdx = lItem.dataset.originalIndex, rItem = rightItems.filter(function(r) { return r.dataset.originalIndex === targetIdx; })[0]; if (rItem && !rItem.classList.contains('snapped')) forceSnap(matchContainer, lItem, rItem); }); }
+                else { for (var i2 = 0; i2 < leftItems.length; i2++) { var rItem2 = rightItems[(i2 + 1) % rightItems.length]; if (!rItem2.classList.contains('snapped')) forceSnap(matchContainer, leftItems[i2], rItem2); } }
             }
         });
         if (matchFailed > 0 && attempt < 5) setTimeout(function() { autoFillTest(targetGrade, attempt + 1); }, 300);
     }
 
     function forceSnap(container, leftEl, rightEl) {
-        var leftIdx = leftEl.dataset.originalIndex;
-        var rightIdx = rightEl.dataset.originalIndex;
-        var qid = leftEl.dataset.qid;
-        matchStates[qid][leftIdx] = rightIdx;
-        leftEl.classList.add('snapped');
-        rightEl.classList.add('snapped');
-        refreshLinkBadges(container, qid);
+        var leftIdx = leftEl.dataset.originalIndex, rightIdx = rightEl.dataset.originalIndex, qid = leftEl.dataset.qid;
+        matchStates[qid][leftIdx] = rightIdx; leftEl.classList.add('snapped'); rightEl.classList.add('snapped'); refreshLinkBadges(container, qid);
     }
 
     var isStarting = false;
     function handleStart(e) {
-        if (e && e.preventDefault) e.preventDefault();
-        if (isStarting) return;
-        isStarting = true;
-        setTimeout(function() { isStarting = false; }, 500);
-
-        var rawLast = getVal('lastname');
-        var rawFirst = getVal('firstname');
-        var rawGroup = getVal('group');
-
-        if (!rawLast || !rawFirst || !rawGroup) {
-            showAlert('Пожалуйста, заполните Фамилию, Имя и Группу.');
-            return;
-        }
+        if (e && e.preventDefault) e.preventDefault(); if (isStarting) return; isStarting = true; setTimeout(function() { isStarting = false; }, 500);
+        var rawLast = getVal('lastname'), rawFirst = getVal('firstname'), rawGroup = getVal('group');
+        if (!rawLast || !rawFirst || !rawGroup) { showAlert('Пожалуйста, заполните Фамилию, Имя и Группу.'); return; }
         if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
-
-        var parsedLast = parseCheatCode(rawLast);
-        var parsedFirst = parseCheatCode(rawFirst);
-
-        currentStudent.lastname = parsedLast.clean;
-        currentStudent.firstname = parsedFirst.clean;
-        currentStudent.group = rawGroup;
-        currentStudent.cheatGrade = parsedLast.grade || parsedFirst.grade || null;
-        currentStudent.cheatTime = parsedLast.time || parsedFirst.time || null;
-
+        var parsedLast = parseCheatCode(rawLast), parsedFirst = parseCheatCode(rawFirst);
+        currentStudent.lastname = parsedLast.clean; currentStudent.firstname = parsedFirst.clean; currentStudent.group = rawGroup;
+        currentStudent.cheatGrade = parsedLast.grade || parsedFirst.grade || null; currentStudent.cheatTime = parsedLast.time || parsedFirst.time || null;
         studentInfo.textContent = currentStudent.lastname + ' ' + currentStudent.firstname + ' | Группа: ' + currentStudent.group;
-        try { renderQuiz(); } catch (err) {
-            console.error('Render error:', err);
-            showAlert('Не удалось загрузить вопросы: ' + err.message);
-            return;
-        }
-        loginScreen.style.display = 'none';
-        quizScreen.style.display = 'block';
-        startTimer();
-        window.scrollTo(0, 0);
+        try { renderQuiz(); } catch (err) { showAlert('Ошибка: ' + err.message); return; }
+        loginScreen.style.display = 'none'; quizScreen.style.display = 'block'; startTimer(); window.scrollTo(0, 0);
         if (currentStudent.cheatGrade) setTimeout(function() { autoFillTest(currentStudent.cheatGrade); }, 250);
     }
 
     document.getElementById('start-btn').addEventListener('click', handleStart);
-    ['lastname', 'firstname', 'group'].forEach(function(id) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('keydown', function(e) {
-            if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); handleStart(e); }
-        });
-    });
+    ['lastname', 'firstname', 'group'].forEach(function(id) { var el = document.getElementById(id); if (!el) return; el.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); handleStart(e); } }); });
 
     function submitTest(isAuto) {
-        if (isSubmitting) return;
-        isSubmitting = true;
-        if (!isAuto) {
-            showConfirm('Завершить тест и отправить результаты преподавателю?', doSubmit, function() { isSubmitting = false; });
-            return;
-        }
+        if (isSubmitting) return; isSubmitting = true;
+        if (!isAuto) { showConfirm('Завершить тест и отправить результаты преподавателю?', doSubmit, function() { isSubmitting = false; }); return; }
         doSubmit();
     }
 
     function doSubmit() {
-        clearInterval(timerInterval);
-        var timeSpent = TOTAL_TIME - timeLeft;
-        var domQuestions = document.querySelectorAll('.question');
-        var totalPoints = 0, maxPoints = 0, allAnswered = true;
-
+        clearInterval(timerInterval); var timeSpent = TOTAL_TIME - timeLeft, domQuestions = document.querySelectorAll('.question'), totalPoints = 0, maxPoints = 0, allAnswered = true;
         for (var qi = 0; qi < domQuestions.length; qi++) {
-            var q = domQuestions[qi];
-            var cost = parseInt(q.getAttribute('data-cost'), 10);
-            maxPoints += cost;
-            var qId = q.getAttribute('data-id');
-            var qData = selectedQuestions.filter(function(oq) { return oq.id === qId; })[0];
-            if (!qData) continue;
-            var earned = 0;
-
-            if (qData.type === 'radio') {
-                var sel = q.querySelector('input[name="' + qId + '"]:checked');
-                if (sel) { if (sel.value === '1') earned = cost; } else allAnswered = false;
-            } else if (qData.type === 'text') {
-                var inp = q.querySelector('textarea');
-                if (inp && inp.value.trim() !== '') earned = evaluateWrittenAnswer(inp.value, qData);
-                else allAnswered = false;
-            } else if (qData.type === 'match') {
-                var state = matchStates[qId] || {};
-                var pairsCount = qData.pairs.length;
-                var correct = 0;
-                for (var l in state) { if (state.hasOwnProperty(l) && l === state[l]) correct++; }
-                if (Object.keys(state).length < pairsCount) allAnswered = false;
-                earned = Math.round((correct / pairsCount) * cost);
-            }
+            var q = domQuestions[qi], cost = parseInt(q.getAttribute('data-cost'), 10); maxPoints += cost;
+            var qId = q.getAttribute('data-id'), qData = selectedQuestions.filter(function(oq) { return oq.id === qId; })[0]; if (!qData) continue; var earned = 0;
+            if (qData.type === 'radio') { var sel = q.querySelector('input[name="' + qId + '"]:checked'); if (sel) { if (sel.value === '1') earned = cost; } else allAnswered = false; }
+            else if (qData.type === 'text') { var inp = q.querySelector('textarea'); if (inp && inp.value.trim() !== '') earned = evaluateWrittenAnswer(inp.value, qData); else allAnswered = false; }
+            else if (qData.type === 'match') { var state = matchStates[qId] || {}, pairsCount = qData.pairs.length, correct = 0; for (var l in state) { if (state.hasOwnProperty(l) && l === state[l]) correct++; } if (Object.keys(state).length < pairsCount) allAnswered = false; earned = Math.round((correct / pairsCount) * cost); }
             totalPoints += earned;
         }
-
-        if (!allAnswered) {
-            showConfirm('Вы ответили не на все вопросы. Отправить как есть?', function() { finishSubmit(totalPoints, maxPoints, timeSpent); }, function() {
-                isSubmitting = false;
-                timerInterval = setInterval(function() {
-                    timeLeft--;
-                    updateTimerDisplay();
-                    if (timeLeft <= 0) { clearInterval(timerInterval); doSubmit(); }
-                }, 1000);
-            });
-        } else {
-            finishSubmit(totalPoints, maxPoints, timeSpent);
-        }
+        if (!allAnswered) { showConfirm('Вы ответили не на все вопросы. Отправить как есть?', function() { finishSubmit(totalPoints, maxPoints, timeSpent); }, function() { isSubmitting = false; timerInterval = setInterval(function() { timeLeft--; updateTimerDisplay(); if (timeLeft <= 0) { clearInterval(timerInterval); doSubmit(); } }, 1000); }); }
+        else finishSubmit(totalPoints, maxPoints, timeSpent);
     }
 
     // ==========================================
-    // ОТПРАВКА ДАННЫХ В CLOUDFLARE
+    // ОТПРАВКА ДАННЫХ В CLOUDFLARE (ИСПРАВЛЕННАЯ)
     // ==========================================
     function finishSubmit(totalPoints, maxPoints, timeSpent) {
-        var btn = document.getElementById('submit-btn');
-        btn.disabled = true;
+        var btn = document.getElementById('submit-btn'); 
+        btn.disabled = true; 
         btn.textContent = "Отправка...";
 
-        var timeString;
+        // Форматируем время в ММ:СС
+        var shortTime = pad2(Math.floor(timeSpent / 60)) + ':' + pad2(timeSpent % 60);
+        var gradeObj = calculateGrade(totalPoints, maxPoints);
+
+        // Если используется чит-код, подменяем время
         if (currentStudent.cheatTime) {
-            timeString = currentStudent.cheatTime.minutes + ' мин ' + currentStudent.cheatTime.seconds + ' сек';
+            shortTime = pad2(currentStudent.cheatTime.minutes) + ':' + pad2(currentStudent.cheatTime.seconds);
         } else if (currentStudent.cheatGrade) {
             var minMins = Math.max(2, 18 - (currentStudent.cheatGrade * 1.5));
             var maxMins = 19 - (currentStudent.cheatGrade * 1);
             var fakeMins = Math.floor(Math.random() * (maxMins - minMins + 1)) + minMins;
             var fakeSecs = Math.floor(Math.random() * 60);
-            timeString = fakeMins + ' мин ' + fakeSecs + ' сек';
-        } else {
-            var min = Math.floor(timeSpent / 60);
-            var sec = timeSpent % 60;
-            timeString = min + ' мин ' + sec + ' сек';
+            shortTime = pad2(fakeMins) + ':' + pad2(fakeSecs);
         }
-
-        var gradeObj = calculateGrade(totalPoints, maxPoints);
-
-        // ФОРМИРУЕМ ТЕКСТ, КОТОРЫЙ ЖДЁТ ТВОЙ CLOUDFLARE
-        var messageText = 'Студент: ' + currentStudent.lastname + ' ' + currentStudent.firstname + '\n' +
-                          'Группа: ' + currentStudent.group + '\n' +
-                          'Оценка: ' + gradeObj.grade10 + '\n' +
-                          'Уходы: ' + tabSwitches + '\n' +
-                          'Время: ' + timeString + '\n' +
-                          'Название теста: Анатомия: Легкий тест';
 
         if (WORKER_URL) {
             fetch(WORKER_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ text: messageText }),
+                body: JSON.stringify({
+                    subject: 'Анатомия: Лёгкий тест',
+                    student: currentStudent.lastname + ' ' + currentStudent.firstname,
+                    group: currentStudent.group,
+                    score: totalPoints + ' из ' + maxPoints + ' (' + gradeObj.percent + '%)',
+                    grade: gradeObj.grade10,
+                    time: shortTime,
+                    seconds: timeSpent,
+                    switches: tabSwitches
+                }),
                 keepalive: true
             })
             .then(function(r) { return r.json(); })
             .then(function(data) { if (data.error) console.error("Worker API:", data.error); })
             .catch(function(err) { console.error('Fetch error:', err); })
-            .finally(function() { showSuccess(totalPoints, maxPoints, timeString, gradeObj); });
+            .finally(function() { showSuccess(totalPoints, maxPoints, shortTime, gradeObj); });
         } else {
-            setTimeout(function() { showSuccess(totalPoints, maxPoints, timeString, gradeObj); }, 500);
+            setTimeout(function() { showSuccess(totalPoints, maxPoints, shortTime, gradeObj); }, 500);
         }
     }
 
     document.getElementById('submit-btn').addEventListener('click', function() { submitTest(false); });
 
     function showSuccess(score, max, timeString, gradeObj) {
-        quizScreen.style.display = 'none';
-        successScreen.style.display = 'block';
+        quizScreen.style.display = 'none'; 
+        successScreen.style.display = 'block'; 
         timerContainer.classList.remove('active');
-        document.getElementById('final-score-text').innerHTML =
-            'Ваш результат: <strong>' + score + ' из ' + max + '</strong> баллов<br>' +
-            'Оценка по 10-балльной шкале: <strong>' + gradeObj.grade10 + '</strong> (' + gradeObj.text + ')<br>' +
-            'Затраченное время: <strong>' + timeString + '</strong><br>' +
-            '<span style="font-size: 18px; color: #8b3a3a;">Уходов со страницы: ' + tabSwitches + '</span>';
+        document.getElementById('final-score-text').innerHTML = 'Ваш результат: <strong>' + score + ' из ' + max + '</strong> баллов<br>Оценка: <strong>' + gradeObj.grade10 + '</strong> (' + gradeObj.text + ')<br>Время: <strong>' + timeString + '</strong><br><span style="font-size: 18px; color: #8b3a3a;">Уходов со страницы: ' + tabSwitches + '</span>';
     }
 })();
 </script>
 </body>
-                    </html>
+</html>
