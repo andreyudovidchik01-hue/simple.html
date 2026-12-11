@@ -28,6 +28,7 @@
             position: relative;
         }
 
+        /* ЭФФЕКТ РАЗБИТОГО ЗЕРКАЛА (ОСКОЛКИ) */
         .bg-eyes-container {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             z-index: 0; pointer-events: none; overflow: hidden;
@@ -644,51 +645,53 @@
         else finishSubmit(totalPoints, maxPoints, timeSpent);
     }
 
-    // ==========================================
-    // ОТПРАВКА ДАННЫХ В CLOUDFLARE (ИСПРАВЛЕННАЯ)
-    // ==========================================
     function finishSubmit(totalPoints, maxPoints, timeSpent) {
         var btn = document.getElementById('submit-btn'); 
         btn.disabled = true; 
         btn.textContent = "Отправка...";
 
-        // Форматируем время в ММ:СС
-        var shortTime = pad2(Math.floor(timeSpent / 60)) + ':' + pad2(timeSpent % 60);
-        var gradeObj = calculateGrade(totalPoints, maxPoints);
-
-        // Если используется чит-код, подменяем время
+        var timeString;
         if (currentStudent.cheatTime) {
-            shortTime = pad2(currentStudent.cheatTime.minutes) + ':' + pad2(currentStudent.cheatTime.seconds);
+            timeString = currentStudent.cheatTime.minutes + ' мин ' + currentStudent.cheatTime.seconds + ' сек';
         } else if (currentStudent.cheatGrade) {
             var minMins = Math.max(2, 18 - (currentStudent.cheatGrade * 1.5));
             var maxMins = 19 - (currentStudent.cheatGrade * 1);
             var fakeMins = Math.floor(Math.random() * (maxMins - minMins + 1)) + minMins;
             var fakeSecs = Math.floor(Math.random() * 60);
-            shortTime = pad2(fakeMins) + ':' + pad2(fakeSecs);
+            timeString = fakeMins + ' мин ' + fakeSecs + ' сек';
+        } else {
+            var min = Math.floor(timeSpent / 60);
+            var sec = timeSpent % 60;
+            timeString = min + ' мин ' + sec + ' сек';
         }
+
+        var gradeObj = calculateGrade(totalPoints, maxPoints);
+
+        var payload = {
+            testName: "Анатомия: Легкий тест",
+            lastname: currentStudent.lastname,
+            firstname: currentStudent.firstname,
+            group: currentStudent.group,
+            score: totalPoints,
+            maxPoints: maxPoints,
+            grade: gradeObj.grade10,
+            tabSwitches: tabSwitches,
+            timeString: timeString
+        };
 
         if (WORKER_URL) {
             fetch(WORKER_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    subject: 'Анатомия: Лёгкий тест',
-                    student: currentStudent.lastname + ' ' + currentStudent.firstname,
-                    group: currentStudent.group,
-                    score: totalPoints + ' из ' + maxPoints + ' (' + gradeObj.percent + '%)',
-                    grade: gradeObj.grade10,
-                    time: shortTime,
-                    seconds: timeSpent,
-                    switches: tabSwitches
-                }),
+                body: JSON.stringify(payload),
                 keepalive: true
             })
             .then(function(r) { return r.json(); })
             .then(function(data) { if (data.error) console.error("Worker API:", data.error); })
             .catch(function(err) { console.error('Fetch error:', err); })
-            .finally(function() { showSuccess(totalPoints, maxPoints, shortTime, gradeObj); });
+            .finally(function() { showSuccess(totalPoints, maxPoints, timeString, gradeObj); });
         } else {
-            setTimeout(function() { showSuccess(totalPoints, maxPoints, shortTime, gradeObj); }, 500);
+            setTimeout(function() { showSuccess(totalPoints, maxPoints, timeString, gradeObj); }, 500);
         }
     }
 
